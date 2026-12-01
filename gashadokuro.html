@@ -1,0 +1,1196 @@
+
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gashadokuro — nowela N. Tsukishiro inspirowana japońską legendą.">
+  <meta name="theme-color" content="#0b0b0c">
+
+  <title>GASHADOKURO | N. Tsukishiro</title>
+
+  <style>
+    :root {
+      --background: #0b0b0c;
+      --foreground: #e5e1d9;
+      --muted: #89847d;
+      --accent: #aaa39a;
+      --border: #29282a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 20;
+      background: transparent;
+    }
+
+    .reading-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: #c4bdb2;
+    }
+
+    .chapter-header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 60px 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .author-mark {
+      color: var(--muted);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      margin-bottom: 65px;
+    }
+
+    .chapter-header h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 82px);
+      font-weight: normal;
+      letter-spacing: .16em;
+      animation: appear 2s ease;
+    }
+
+    .chapter-subtitle {
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: 15px;
+      font-style: italic;
+      letter-spacing: .04em;
+    }
+
+    .header-bottom {
+      position: absolute;
+      bottom: 35px;
+      left: 45px;
+      right: 45px;
+      display: flex;
+      justify-content: space-between;
+      color: #77736e;
+      font: 9px Arial, sans-serif;
+      letter-spacing: .16em;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reader-tools {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 22px 15px;
+      border-bottom: 1px solid var(--border);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .12em;
+    }
+
+    .tool-label {
+      color: var(--muted);
+      margin: 0 5px;
+    }
+
+    .reader-tools button {
+      background: transparent;
+      color: var(--foreground);
+      border: 1px solid #39373a;
+      padding: 9px 13px;
+      cursor: pointer;
+      font: 12px Arial, sans-serif;
+      transition: .2s;
+    }
+
+    .reader-tools button:hover {
+      background: #242326;
+    }
+
+    .prologue-page {
+      width: min(100% - 48px, 720px);
+      margin: auto;
+      padding: 100px 0;
+      font-size: 19px;
+      line-height: 1.9;
+    }
+
+    .story-heading {
+      text-align: center;
+      margin-bottom: 75px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-heading .eyebrow {
+      color: var(--muted);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .22em;
+    }
+
+    .story-heading h2 {
+      font-size: 27px;
+      font-weight: normal;
+      letter-spacing: .12em;
+      margin: 20px 0 10px;
+    }
+
+    .story-heading time {
+      color: var(--muted);
+      font: 10px Arial, sans-serif;
+      letter-spacing: .15em;
+    }
+
+    .story-text p {
+      margin: 0 0 22px;
+    }
+
+    .story-text h2 {
+      margin: 85px 0 40px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+      font-size: 23px;
+      font-weight: normal;
+      letter-spacing: .12em;
+      text-align: center;
+    }
+
+    .story-text .location {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .story-text .dialogue {
+      margin-bottom: 17px;
+    }
+
+    .story-text .center {
+      text-align: center;
+    }
+
+    .story-text .date {
+      text-align: center;
+      font-style: italic;
+    }
+
+    .story-text .ending {
+      text-align: center;
+      margin-top: 70px;
+      letter-spacing: .2em;
+      font-weight: bold;
+    }
+
+    .story-text em {
+      font-style: italic;
+    }
+
+    .navigation {
+      width: min(100% - 48px, 900px);
+      margin: 20px auto 80px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      font: 9px Arial, sans-serif;
+      letter-spacing: .13em;
+    }
+
+    .navigation a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .navigation a:hover {
+      color: var(--foreground);
+    }
+
+    .comments-area {
+      width: min(100% - 48px, 900px);
+      margin: 0 auto 100px;
+      padding-top: 35px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comments-area h3 {
+      font: 10px Arial, sans-serif;
+      letter-spacing: .2em;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font: 9px Arial, sans-serif;
+      letter-spacing: .13em;
+    }
+
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: var(--foreground);
+    }
+
+    #backToTop {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      display: none;
+      background: #111113;
+      color: var(--foreground);
+      border: 1px solid #49464a;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    #backToTop.visible {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .chapter-header {
+        min-height: 88vh;
+      }
+
+      .author-mark {
+        margin-bottom: 48px;
+      }
+
+      .header-bottom {
+        left: 22px;
+        right: 22px;
+        font-size: 8px;
+      }
+
+      .prologue-page {
+        width: calc(100% - 38px);
+        padding-top: 58px;
+        font-size: 17px;
+        line-height: 1.85;
+      }
+
+      .story-heading h2 {
+        font-size: 22px;
+      }
+
+      .story-text h2 {
+        font-size: 19px;
+      }
+
+      .reader-tools {
+        gap: 6px;
+      }
+
+      .reader-tools button {
+        padding: 8px 9px;
+      }
+
+      .navigation {
+        flex-wrap: wrap;
+        line-height: 2;
+      }
+
+      .site-footer {
+        flex-wrap: wrap;
+        padding: 30px 22px;
+      }
+
+      .comments-area {
+        width: calc(100% - 38px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="reading-progress" aria-hidden="true">
+    <span id="progressBar"></span>
+  </div>
+
+  <header class="chapter-header" id="top">
+    <div class="author-mark">N. TSUKISHIRO</div>
+    <h1>GASHADOKURO</h1>
+    <p class="chapter-subtitle">Nowela inspirowana japońską legendą o wielkim szkielecie</p>
+    <div class="header-bottom">
+      <span>HORROR FOLKLORYSTYCZNY</span>
+      <span>N. TSUKISHIRO · 2026</span>
+    </div>
+  </header>
+
+  <div class="reader-tools" aria-label="Ustawienia czytania">
+    <span class="tool-label">TEKST</span>
+    <button type="button" id="fontDown">A−</button>
+    <button type="button" id="fontUp">A+</button>
+    <span class="tool-label">INTERLINIA</span>
+    <button type="button" id="lineDown">−</button>
+    <button type="button" id="lineUp">+</button>
+  </div>
+
+  <main class="prologue-page">
+    <div class="story-heading">
+      <p class="eyebrow">N. TSUKISHIRO · NOWELA</p>
+      <h2>GASHADOKURO</h2>
+      <time datetime="2026">2026</time>
+    </div>
+
+    <article class="story-text" id="storyText">
+
+      <p><em>Nowela inspirowana japońską legendą o wielkim szkielecie.</em></p>
+
+      <p class="location">Gunma, Japonia.</p>
+
+      <p class="date"><em>12 lutego 1908 roku.</em></p>
+      <p class="date"><em>Osada Kurobane</em></p>
+
+      <p>Śnieg padał nieprzerwanie od kilku dni. Wąskie ścieżki między drewnianymi domami dawno zniknęły pod grubą warstwą białego puchu, a drzwi większości budynków pozostawały zamknięte. Z kominów nie unosił się już dym. W osadzie panowała cisza, której nie przerywał nawet wiatr.</p>
+
+      <p>W jednym z domów siedział mężczyzna. Miał na sobie znoszone ubranie, a jego twarz zdradzała zmęczenie, którego nie potrafił już ukryć. Naprzeciwko niego, pod grubym kocem, siedziała mała dziewczynka.</p>
+
+      <p class="dialogue">– Tato, kiedy wrócą pozostali? – zapytała cicho.</p>
+
+      <p>Mężczyzna nie odpowiedział od razu. Spojrzał na drzwi, za którymi od kilku godzin nie pojawił się żaden dźwięk.</p>
+
+      <p class="dialogue">– Niedługo – powiedział w końcu.</p>
+
+      <p>Dziewczynka skinęła głową, choć nie wyglądała na przekonaną.</p>
+
+      <p>Na stole stała pusta miska. Ostatnie zapasy skończyły się poprzedniego wieczoru. Mężczyzna wiedział, że nie mogą zostać tam dłużej. Jeśli pomoc nie nadejdzie, nie będą mieli żadnych szans.</p>
+
+      <p>Wstał i podszedł do niewielkiej szafki. Wyciągnął z niej starą fotografię, na której widniała grupa mieszkańców Kurobane. Przez chwilę przyglądał się znajomym twarzom, po czym schował ją do kieszeni.</p>
+
+      <p class="dialogue">– Ubierz się. Wychodzimy.</p>
+
+      <p>Dziewczynka spojrzała na niego z zaskoczeniem.</p>
+
+      <p class="dialogue">– Dokąd?</p>
+
+      <p class="dialogue">– Znajdziemy pomoc.</p>
+
+      <p>Nie powiedział jej, że sam nie wiedział, gdzie jej szukać.</p>
+
+      <p>Przygotowanie do drogi zajęło im kilka minut. Mężczyzna owinął córkę dodatkowym materiałem i założył jej grube buty. Następnie otworzył drzwi.</p>
+
+      <p>Mróz natychmiast wdarł się do środka.</p>
+
+      <p>Na zewnątrz nie było nikogo. Tylko zasypane domy i ślady prowadzące w stronę lasu.</p>
+
+      <p>Ruszyli powoli, trzymając się za ręce. Dziewczynka kilkukrotnie potknęła się na nierównej powierzchni, ale ojciec za każdym razem pomagał jej wstać.</p>
+
+      <p>Kiedy dotarli do ostatnich zabudowań, mężczyzna usłyszał coś za plecami.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Zatrzymał się.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Dźwięk przypominał szczękanie zębów. Dochodził z wnętrza osady, choć nie potrafił wskazać konkretnego miejsca.</p>
+
+      <p class="dialogue">– Tato?</p>
+
+      <p>Nie odpowiedział. Odwrócił głowę i spojrzał w stronę domów.</p>
+
+      <p>Pomiędzy budynkami coś się poruszyło.</p>
+
+      <p>Najpierw dostrzegł jedynie ciemny kształt, znacznie wyższy od dachów. Potem, na tle padającego śniegu, zauważył długie, blade linie przypominające kości.</p>
+
+      <p>Mężczyzna poczuł, jak jego dłoń zaciska się na ręce córki.</p>
+
+      <p class="dialogue">– Nie odwracaj się – powiedział.</p>
+
+      <p>Dziewczynka spojrzała na niego, ale posłusznie ruszyła dalej.</p>
+
+      <p>Dźwięk stawał się coraz głośniejszy.</p>
+
+      <p class="center"><em>Gachi. Gachi.</em></p>
+
+      <p>Mężczyzna przykucnął przed córką i poprawił materiał okrywający jej ramiona.</p>
+
+      <p class="dialogue">– Widzisz tę ścieżkę? – wskazał na ledwo widoczną drogę prowadzącą między drzewami. – Idź nią przed siebie. Nie zatrzymuj się, dopóki nie zobaczysz innych.</p>
+
+      <p class="dialogue">– A ty?</p>
+
+      <p>Przez chwilę patrzył jej w oczy.</p>
+
+      <p class="dialogue">– Zaraz do ciebie dołączę.</p>
+
+      <p>Dziewczynka zawahała się, po czym puściła jego dłoń.</p>
+
+      <p>Mężczyzna odczekał, aż zniknie między drzewami. Dopiero wtedy odwrócił się w stronę osady.</p>
+
+      <p>Wiedział, że coś za nim idzie.</p>
+
+      <p>Nie potrafił jednak zrozumieć, dlaczego dźwięk szczękających kości przypominał mu głosy ludzi, których jeszcze niedawno znał.</p>
+
+      <p>Śnieg nadal padał.</p>
+
+      <p>A Kurobane tej nocy nie opuścił już nikt.</p>
+
+      <h2>MIEJSCE, KTÓREGO NIE MA.</h2>
+
+      <p>Listopad przyniósł do prefektury Gunma pierwsze naprawdę chłodne dni.</p>
+
+      <p>W niewielkiej miejscowości Mizunashi od kilku tygodni padał deszcz. Wąskie drogi pozostawały mokre, a okoliczne góry przez większość dnia skrywała gęsta mgła.</p>
+
+      <p>Miejscowość nie należała do szczególnie zaludnionych. Większość młodych ludzi opuściła ją wiele lat wcześniej. Pozostali głównie starsi mieszkańcy, którzy nie widzieli powodu, aby zmieniać miejsce zamieszkania.</p>
+
+      <p>Dwudziestotrzyletni Toma przyjechał tam po śmierci swojego dziadka.</p>
+
+      <p>Odziedziczył po nim niewielki drewniany dom na skraju miejscowości. Miał uporządkować pozostawione rzeczy, przejrzeć dokumenty i zdecydować, co zrobić z nieruchomością. Nie planował zostać długo.</p>
+
+      <p>Pierwszego dnia odwiedził miejscowy urząd, aby załatwić kilka formalności. Przy okazji zapytał starszą urzędniczkę o historię okolicy.</p>
+
+      <p class="dialogue">– Mizunashi nie ma zbyt wiele do opowiadania – odpowiedziała kobieta.</p>
+
+      <p class="dialogue">– Dziadek wspominał kiedyś o starej osadzie w górach. Wie pani coś na ten temat?</p>
+
+      <p>Kobieta na chwilę przerwała pracę.</p>
+
+      <p class="dialogue">– Lepiej nie interesować się miejscami, których już nie ma.</p>
+
+      <p>Nie powiedziała nic więcej.</p>
+
+      <p>Toma uznał, że starsza kobieta po prostu nie lubi rozmawiać z obcymi. Wrócił do domu przed zmrokiem.</p>
+
+      <p>Wieczorem, podczas przeglądania rzeczy dziadka, natrafił na niewielkie drewniane pudełko. Znajdowały się w nim stare fotografie, kilka pożółkłych listów oraz zeszyt z zapisanymi nazwiskami. Niektóre z nich były ledwo czytelne.</p>
+
+      <p>Na pierwszej stronie widniała data.</p>
+
+      <p class="center"><strong>12 lutego 1908 roku.</strong></p>
+
+      <p>Pod nią zapisano siedemnaście nazwisk.</p>
+
+      <p>Toma nie wiedział, co oznaczały. Odłożył zeszyt na stół.</p>
+
+      <p>Nie zamierzał zajmować się przeszłością człowieka, którego znał głównie z krótkich, niedzielnych odwiedzin.</p>
+
+      <p>Przynajmniej jeszcze nie wtedy.</p>
+
+      <h2>GACHI GACHI.</h2>
+
+      <p>Następnego dnia Toma udał się do niewielkiego sklepu spożywczego.</p>
+
+      <p>Podczas zakupów zauważył starszego mężczyznę, który od dłuższego czasu przyglądał mu się zza lady.</p>
+
+      <p class="dialogue">– Jest pan wnukiem pana Sakamoto?</p>
+
+      <p class="dialogue">– Tak.</p>
+
+      <p>Mężczyzna skinął głową.</p>
+
+      <p class="dialogue">– Dawno go nie widziałem. Był dobrym człowiekiem.</p>
+
+      <p class="dialogue">– Znał go pan?</p>
+
+      <p class="dialogue">– W tej miejscowości wszyscy się znają.</p>
+
+      <p>Mężczyzna przedstawił się jako Fujita. Mieszkał w Mizunashi od urodzenia.</p>
+
+      <p>Kiedy Toma wspomniał o starym zeszycie, jego rozmówca spoważniał.</p>
+
+      <p class="dialogue">– Znalazł pan nazwiska?</p>
+
+      <p class="dialogue">– Skąd pan wie?</p>
+
+      <p>Fujita przez chwilę milczał.</p>
+
+      <p class="dialogue">– Pański dziadek nie powinien był tego przechowywać.</p>
+
+      <p class="dialogue">– Czego?</p>
+
+      <p>Starszy mężczyzna spojrzał w stronę okna.</p>
+
+      <p class="dialogue">– Niech pan wróci do domu przed drugą.</p>
+
+      <p>Toma nie uzyskał żadnego wyjaśnienia.</p>
+
+      <p>Wieczorem postanowił przejrzeć pozostałe dokumenty. W jednym z listów znalazł krótką notatkę napisaną ręką dziadka.</p>
+
+      <p class="center"><em>Nie wszystkie kości należą do tych, których pamiętamy.</em></p>
+
+      <p>Przeczytał ją kilkukrotnie. Nie rozumiał jej znaczenia.</p>
+
+      <p>Około pierwszej w nocy usłyszał coś dobiegającego z zewnątrz. Początkowo przypominało to odgłos uderzających o siebie gałęzi. Potem dźwięk powtórzył się.</p>
+
+      <p>Głośniej.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Toma podszedł do okna. Droga przed domem była pusta. Latarnia oświetlała jedynie fragment mokrego chodnika.</p>
+
+      <p>Przez chwilę wydawało mu się, że pomiędzy drzewami coś się poruszyło. Odsunął zasłonę. Nie zobaczył niczego.</p>
+
+      <p>Wrócił do stołu.</p>
+
+      <p>Dopiero wtedy zauważył, że zeszyt, który wcześniej pozostawił zamknięty, leżał otwarty na ostatniej stronie.</p>
+
+      <p>Znajdowało się tam jedno zdanie.</p>
+
+      <p class="center"><em>Nie pozwól im umrzeć po raz drugi.</em></p>
+
+      <h2>SIEDEMNAŚCIE NAZWISK.</h2>
+
+      <p>Następnego ranka Toma ponownie odwiedził Fujitę. Tym razem starszy mężczyzna nie próbował unikać rozmowy. Zaprosił go do niewielkiego domu, w którym mieszkał samotnie.</p>
+
+      <p>Na stole postawił dwie filiżanki herbaty.</p>
+
+      <p class="dialogue">– Pański dziadek wiedział o tym miejscu więcej, niż powinien – rozpoczął.</p>
+
+      <p class="dialogue">– O jakim miejscu?</p>
+
+      <p class="dialogue">– O starej osadzie. Nazywano ją Kurobane.</p>
+
+      <p>Według opowieści Fujity, Kurobane znajdowało się kilkanaście kilometrów od Mizunashi, głęboko w górach.</p>
+
+      <p>Na początku XX wieku mieszkańcy osady zostali odcięci od pozostałych miejscowości przez wyjątkowo trudną zimę. Zapasy żywności szybko się skończyły.</p>
+
+      <p>Ludzie zaczęli umierać.</p>
+
+      <p>Niektórzy próbowali przedostać się przez góry w poszukiwaniu pomocy. Inni pozostali w swoich domach. Nikt nie wiedział dokładnie, ilu mieszkańców zginęło.</p>
+
+      <p class="dialogue">– A te nazwiska? – zapytał Toma.</p>
+
+      <p>Fujita odstawił filiżankę.</p>
+
+      <p class="dialogue">– To ci, których pochowano wspólnie.</p>
+
+      <p class="dialogue">– Dlaczego?</p>
+
+      <p class="dialogue">– Bo nie było komu ich pochować osobno.</p>
+
+      <p>Po chwili dodał:</p>
+
+      <p class="dialogue">– Kiedy nadeszła wiosna, pozostali przy życiu mieszkańcy opuścili osadę. Nie chcieli wracać do tamtych wydarzeń. Z czasem przestano o niej mówić.</p>
+
+      <p>Toma wyjął zeszyt.</p>
+
+      <p class="dialogue">– Dlaczego mój dziadek to przechowywał?</p>
+
+      <p class="dialogue">– Bo jego ojciec był jednym z tych, którzy pomagali przy pochówku.</p>
+
+      <p class="dialogue">– Czyli moja rodzina znała tę historię?</p>
+
+      <p class="dialogue">– Pańska rodzina była jedną z niewielu, które o niej pamiętały.</p>
+
+      <p>Toma przez chwilę milczał.</p>
+
+      <p class="dialogue">– A legenda?</p>
+
+      <p>Fujita spojrzał na niego.</p>
+
+      <p class="dialogue">– Gashadokuro.</p>
+
+      <p>Wypowiedział to słowo cicho.</p>
+
+      <p class="dialogue">– Mówią, że kiedy zbierze się wystarczająco dużo kości ludzi, którzy umarli z głodu, powstaje coś, co nie powinno istnieć. Ogromny szkielet, który wędruje nocą po górach.</p>
+
+      <p class="dialogue">– Widział go pan?</p>
+
+      <p>Starszy mężczyzna pokręcił głową.</p>
+
+      <p class="dialogue">– Nie. Ale mój ojciec słyszał go wiele razy.</p>
+
+      <p class="dialogue">– Co słyszał?</p>
+
+      <p class="dialogue">– Zęby.</p>
+
+      <p>Fujita spojrzał na okno.</p>
+
+      <p class="dialogue">– Gachi. Gachi.</p>
+
+      <p>Toma nie odpowiedział.</p>
+
+      <p>Przez moment obaj siedzieli w ciszy.</p>
+
+      <p>W końcu starszy mężczyzna podniósł się z krzesła.</p>
+
+      <p class="dialogue">– Niech pan już tu nie przyjeżdża.</p>
+
+      <p class="dialogue">– Dlaczego?</p>
+
+      <p class="dialogue">– Bo nie wszystko, co zostało zapomniane, chce być odnalezione.</p>
+
+      <h2>OSTATNI ŚWIADEK.</h2>
+
+      <p>Trzy dni później Fujita nie pojawił się w sklepie.</p>
+
+      <p>Dla mieszkańców nie było to niczym niezwykłym. Starszy mężczyzna czasami zamykał się w domu na kilka dni.</p>
+
+      <p>Jednak czwartego dnia jeden z sąsiadów zauważył, że drzwi do jego mieszkania pozostają otwarte.</p>
+
+      <p>Fujitę odnaleziono niedaleko skraju lasu. Leżał na mokrej ziemi, kilkadziesiąt metrów od drogi.</p>
+
+      <p>Lekarz, który przybył na miejsce, nie stwierdził wyraźnych oznak przemocy. Uznał, że starszy mężczyzna prawdopodobnie stracił przytomność i zmarł wskutek wychłodzenia.</p>
+
+      <p>Policja nie miała podstaw, aby podejrzewać udział osób trzecich.</p>
+
+      <p>Toma dowiedział się o wszystkim w sklepie.</p>
+
+      <p>Nie potrafił przestać myśleć o ich ostatniej rozmowie.</p>
+
+      <p>Po południu wrócił do domu Fujity. W środku panował nieporządek. Na stole znajdowały się stare fotografie i dokumenty.</p>
+
+      <p>Jedna z fotografii przykuła jego uwagę.</p>
+
+      <p>Przedstawiała grupę ludzi stojących przed drewnianym budynkiem.</p>
+
+      <p>Na odwrocie zapisano:</p>
+
+      <p class="center"><em>Kurobane. Ostatni dzień przed opuszczeniem osady.</em></p>
+
+      <p>Toma odwrócił zdjęcie.</p>
+
+      <p>Wśród ludzi rozpoznał twarz swojego dziadka.</p>
+
+      <p>Był wtedy jeszcze dzieckiem.</p>
+
+      <p>Obok niego stał mężczyzna trzymający na rękach małą dziewczynkę.</p>
+
+      <p>Na dole fotografii zapisano jeszcze jedno zdanie.</p>
+
+      <p class="center"><em>Nie wszyscy zostali zabrani.</em></p>
+
+      <p>Toma ponownie przyjrzał się fotografii. Tym razem jego uwagę przykuła dziewczynka stojąca obok mężczyzny. Nie mogła mieć więcej niż sześć lub siedem lat. Trzymała go za rękę, a jej twarz, choć niewyraźna przez upływ czasu, wydawała się spokojna.</p>
+
+      <p>Odwrócił zdjęcie. Oprócz wcześniejszego napisu znajdowało się tam coś jeszcze. Kilka słów zapisanych znacznie drobniejszym pismem.</p>
+
+      <p class="center"><em>„Nie odnaleziono jej ciała. Ojca również.”</em></p>
+
+      <p>Toma przesunął palcem po wyblakłym atramencie. Przypomniał sobie notatkę znalezioną wcześniej w ruinach Kurobane. Jedno dziecko nie zostało odnalezione.</p>
+
+      <p>Czy dziewczynka ze zdjęcia była tą samą osobą?</p>
+
+      <p>Przez chwilę zastanawiał się, dlaczego jego dziadek zachował tę fotografię. Jeszcze bardziej zastanawiało go jednak to, dlaczego nigdy nie wspomniał o niej w żadnym ze swoich opowiadań.</p>
+
+      <p>Wrócił wzrokiem do twarzy mężczyzny. Dopiero teraz zauważył, że jego dłoń spoczywa na ramieniu dziewczynki, jakby próbował ją przed czymś ochronić.</p>
+
+      <p>Na samym dole zdjęcia znajdował się jeszcze jeden napis.</p>
+
+      <p class="center"><em>„Jeżeli kiedyś wróci, nie pozwól jej zejść do wioski.”</em></p>
+
+      <p>Toma zabrał zdjęcie ze sobą.</p>
+
+      <p>Nie wiedział, dlaczego jego dziadek nigdy mu o tym nie powiedział. Nie wiedział też, dlaczego Fujita tak bardzo bał się tej historii.</p>
+
+      <p>Wiedział jedynie, że musi odnaleźć Kurobane.</p>
+
+      <h2>DROGA DO KUROBANE.</h2>
+
+      <p>Następnego dnia Toma przygotował się do wyprawy.</p>
+
+      <p>Zabrał mapę, latarkę, telefon oraz zeszyt z nazwiskami.</p>
+
+      <p>Według starych zapisów do Kurobane prowadziła leśna droga, której nie było już na współczesnych mapach.</p>
+
+      <p>Wyruszył przed południem.</p>
+
+      <p>Początkowo trasa nie sprawiała większych trudności. Dopiero po kilkudziesięciu minutach droga zaczęła się zwężać. Drzewa rosły coraz gęściej.</p>
+
+      <p>W końcu zauważył pozostałości kamiennej bramy.</p>
+
+      <p>Za nią znajdowała się niewielka polana.</p>
+
+      <p class="center"><em>Kurobane.</em></p>
+
+      <p>Miejsce wyglądało inaczej, niż sobie wyobrażał.</p>
+
+      <p>Nie było tam ruin wielkiej osady ani pozostałości po rozległych zabudowaniach. Znajdowało się zaledwie kilka fundamentów, porośniętych mchem kamieni i starych studni.</p>
+
+      <p>W głębi polany stał niewielki kamienny pomnik.</p>
+
+      <p>Toma podszedł bliżej.</p>
+
+      <p>Na jego powierzchni nie było żadnych nazwisk.</p>
+
+      <p>Jedynie wyryta data.</p>
+
+      <p class="center"><strong>1908.</strong></p>
+
+      <p>Chłopak otworzył zeszyt. Porównał zapisane nazwiska z tymi, które znajdowały się na starych dokumentach.</p>
+
+      <p>Wszystkie się zgadzały.</p>
+
+      <p>Siedemnaście osób.</p>
+
+      <p>Jednak na końcu listy dostrzegł coś, czego wcześniej nie zauważył.</p>
+
+      <p>Dodatkową linijkę.</p>
+
+      <p>Nie było tam nazwiska.</p>
+
+      <p>Zapisano jedynie:</p>
+
+      <p class="center"><em>Jedno dziecko nie zostało odnalezione.</em></p>
+
+      <p>Toma poczuł chłód.</p>
+
+      <p>Przypomniał sobie fotografię. Dziewczynka trzymana na rękach przez nieznajomego mężczyznę.</p>
+
+      <p>Czy mogła być jedyną osobą, której ciała nigdy nie odnaleziono?</p>
+
+      <p>Nie zdążył dłużej się nad tym zastanowić.</p>
+
+      <p>Zza drzew dobiegł dźwięk.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Zatrzymał się.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Tym razem znacznie bliżej.</p>
+
+      <p>Powoli odwrócił głowę.</p>
+
+      <p>Pomiędzy drzewami nie było nikogo. Jednak gałęzie znajdujące się wysoko nad ziemią zaczęły poruszać się, mimo że wiatr niemal całkowicie ucichł.</p>
+
+      <p>Toma cofnął się o krok.</p>
+
+      <p>Z oddali dobiegł kolejny dźwięk.</p>
+
+      <p>Nie przypominał już szczękania zębów.</p>
+
+      <p>Bardziej przypominał odgłos wielu ludzi próbujących mówić jednocześnie.</p>
+
+      <h2>DRUGA W NOCY.</h2>
+
+      <p>Toma wrócił do domu dopiero wieczorem.</p>
+
+      <p>Przez całą drogę nie oglądał się za siebie.</p>
+
+      <p>Po powrocie rozłożył wszystkie dokumenty na stole. Znalazł jeszcze jeden list.</p>
+
+      <p>Tym razem napisany przez jego dziadka.</p>
+
+      <p class="center"><em>Jeżeli ktoś kiedyś odnajdzie te zapiski, powinien wiedzieć, że nie wszystkie osoby z Kurobane umarły tego samego dnia.</em></p>
+
+      <p><em>Niektórzy pozostali tam dłużej.</em></p>
+
+      <p><em>Niektórzy czekali na pomoc.</em></p>
+
+      <p><em>Niektórzy zostali sami.</em></p>
+
+      <p>Dalsza część tekstu była nieczytelna.</p>
+
+      <p>Na dole znajdował się podpis.</p>
+
+      <p>Toma odłożył kartkę.</p>
+
+      <p>Zrozumiał, że jego dziadek nie przechowywał tych dokumentów z powodu rodzinnej pamiątki.</p>
+
+      <p>Przez całe życie próbował zachować coś, czego inni nie chcieli pamiętać.</p>
+
+      <p>Spojrzał na zegar.</p>
+
+      <p class="center"><strong>01:47.</strong></p>
+
+      <p>Postanowił, że następnego dnia wróci do Kurobane. Tym razem zabierze ze sobą tabliczkę, na której zapisze wszystkie odnalezione nazwiska.</p>
+
+      <p>Nie chciał, aby ci ludzie pozostali bezimienni.</p>
+
+      <p>O 02:00 usłyszał pierwsze uderzenie.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Potem drugie.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Dźwięk nie dochodził już z lasu.</p>
+
+      <p>Dochodził zza domu.</p>
+
+      <p>Toma powoli podszedł do drzwi.</p>
+
+      <p>Nie otworzył ich.</p>
+
+      <p>Przez niewielką szybę zobaczył coś, co początkowo uznał za cień drzewa.</p>
+
+      <p>Jednak cień był zbyt wysoki.</p>
+
+      <p>Sięgał ponad dach.</p>
+
+      <p>Chłopak cofnął się.</p>
+
+      <p>Przez chwilę nie potrafił wykonać żadnego ruchu.</p>
+
+      <p>W szybie odbiło się światło latarni.</p>
+
+      <p>Wtedy zobaczył coś jeszcze.</p>
+
+      <p>Dwa słabe punkty, znajdujące się wysoko nad ziemią.</p>
+
+      <p>Nie poruszały się.</p>
+
+      <p>Po chwili cień zniknął.</p>
+
+      <p>Toma nie zmrużył oka do rana.</p>
+
+      <h2>SIEDEMNAŚCIE GŁOSÓW.</h2>
+
+      <p>Następnego dnia pogoda znacznie się pogorszyła.</p>
+
+      <p>Od rana padał śnieg.</p>
+
+      <p>Toma nie zamierzał jednak rezygnować.</p>
+
+      <p>Przygotował niewielką drewnianą tabliczkę. Zapisał na niej siedemnaście nazwisk znalezionych w zeszycie.</p>
+
+      <p>Pod spodem umieścił datę.</p>
+
+      <p>Nie wiedział, czy taki gest cokolwiek zmieni.</p>
+
+      <p>Mimo to chciał go wykonać.</p>
+
+      <p>Do Kurobane dotarł późnym popołudniem.</p>
+
+      <p>Położył tabliczkę przy kamiennym pomniku.</p>
+
+      <p>Przez chwilę patrzył na zapisane nazwiska.</p>
+
+      <p>Czytał je po kolei.</p>
+
+      <p>Powoli.</p>
+
+      <p>Niektóre były trudne do wymówienia. Inne znał z opowieści dziadka.</p>
+
+      <p>Kiedy skończył, zapanowała cisza.</p>
+
+      <p>Toma poczuł dziwną ulgę.</p>
+
+      <p>Po raz pierwszy od przyjazdu do Mizunashi miał wrażenie, że zrozumiał, dlaczego dziadek tak bardzo pilnował tych dokumentów.</p>
+
+      <p>Nie chodziło o legendę.</p>
+
+      <p>Chodziło o ludzi.</p>
+
+      <p>O tych, których nikt nie chciał pamiętać.</p>
+
+      <p>Zrobiło się ciemno.</p>
+
+      <p>Chłopak spojrzał na zegarek.</p>
+
+      <p class="center"><strong>01:56.</strong></p>
+
+      <p>Nie wiedział, dlaczego wskazania zegarka tak bardzo go zaskoczyły.</p>
+
+      <p>Przecież nie było jeszcze drugiej.</p>
+
+      <p>Zamknął zeszyt.</p>
+
+      <p>Wtedy usłyszał dźwięk.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Zatrzymał się.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Tym razem nie próbował uciekać.</p>
+
+      <p>Spojrzał w stronę drzew.</p>
+
+      <p>Pomiędzy nimi stała ogromna postać.</p>
+
+      <p>Jej sylwetka była nienaturalnie wysoka. Długie kończyny zdawały się składać z niezliczonych kości, połączonych ze sobą w sposób, który przeczył ludzkiej anatomii. Niektóre fragmenty wciąż pokrywały resztki zgniłego mięsa i zaschniętych tkanek. Głowa znajdowała się wysoko ponad koronami młodszych drzew. Na całej jej powierzchni, od policzków aż po skronie, widniały setki różnej wielkości gałek ocznych.</p>
+
+      <p>Długie żebra zachodziły na siebie, tworząc nierówną klatkę piersiową, a pomiędzy nimi prześwitywała ciemność. Niektóre były popękane, inne wystawały pod nienaturalnymi kątami, jakby przez lata przesuwały się i dopasowywały do siebie.</p>
+
+      <p>Przy każdym ruchu całe ciało wydawało głuche trzaski. Kręgi przesuwały się jeden po drugim, a kości ramion ocierały się o siebie z suchym, nieprzyjemnym zgrzytem. Długie palce zaciskały się powoli, podczas gdy poszczególne kości dłoni poruszały się z niewielkim opóźnieniem.</p>
+
+      <p>Jego czaszka nie pozostawała nieruchoma. Przechylała się lekko na boki, a szczęka opadała i wracała na swoje miejsce, wydając charakterystyczne szczękanie.</p>
+
+      <p>Nie przypominał szkieletu, który ktoś po prostu powiększył do ogromnych rozmiarów. Wyglądał raczej jak coś złożonego z wielu ludzkich szczątków, które mimo upływu lat wciąż próbowały stanowić jedną całość.</p>
+
+      <p>Widział dwa jasne punkty.</p>
+
+      <p>Postać nie ruszała się.</p>
+
+      <p>Chłopak zrobił krok do tyłu.</p>
+
+      <p>Wtedy usłyszał coś jeszcze.</p>
+
+      <p>Nie był to głos.</p>
+
+      <p>Raczej cichy, powtarzający się szmer.</p>
+
+      <p>Jakby ktoś próbował wypowiedzieć słowa, których od dawna nie używał.</p>
+
+      <p>Toma spojrzał na tabliczkę.</p>
+
+      <p>Siedemnaście nazwisk.</p>
+
+      <p>Siedemnaście osób.</p>
+
+      <p>Przez chwilę pomyślał o dziecku, którego nigdy nie odnaleziono. O tym, że być może gdzieś wśród tych wszystkich kości znajdowały się szczątki ludzi, którzy przez całe życie czekali na kogoś, kto ich odnajdzie.</p>
+
+      <p class="dialogue">– Już was pamiętam – powiedział cicho.</p>
+
+      <p>Postać poruszyła się.</p>
+
+      <p>Zrobiła jeden krok.</p>
+
+      <p>Ziemia pod jej stopami zadrżała.</p>
+
+      <p>Toma nie uciekł.</p>
+
+      <p>Nie potrafił.</p>
+
+      <p>Przez krótką chwilę miał wrażenie, że ogromny szkielet pochyla się w jego stronę.</p>
+
+      <p>Nie widział w nim gniewu.</p>
+
+      <p>Jedyne, co przypominało w nim człowieka, to szczątki zniszczone przez czas.</p>
+
+      <p class="center"><em>Pustka.</em></p>
+
+      <p>Potem rozległ się trzask.</p>
+
+      <p>Toma poczuł, że traci równowagę.</p>
+
+      <p>Ziemia osunęła się pod jego stopami.</p>
+
+      <p>Ostatnią rzeczą, którą zobaczył, była ogromna sylwetka stojąca pośród drzew.</p>
+
+      <p>A potem zapadła ciemność.</p>
+
+      <h2>CI, KTÓRZY POZOSTALI.</h2>
+
+      <p>Poszukiwania rozpoczęto następnego dnia.</p>
+
+      <p>Samochód Tomy odnaleziono przy drodze prowadzącej do dawnej osady.</p>
+
+      <p>Dwa dni później jego ciało znaleziono w pobliżu kamiennego pomnika.</p>
+
+      <p>Oficjalnie uznano, że mężczyzna zginął wskutek upadku na stromym, oblodzonym zboczu.</p>
+
+      <p>Nie odnaleziono żadnych śladów wskazujących na udział innych osób.</p>
+
+      <p>Tabliczka z nazwiskami nadal stała przy pomniku.</p>
+
+      <p>Śnieg przykrył jej dolną część, ale wszystkie zapisy pozostały czytelne.</p>
+
+      <p>Policjanci zabrali ze sobą pozostawiony zeszyt.</p>
+
+      <p>Podczas przeglądania dokumentów jeden z nich zauważył, że ostatnia strona zawiera coś, czego wcześniej nie było.</p>
+
+      <p>Dopisana została osiemnasta pozycja.</p>
+
+      <p>Tym razem znajdowało się tam imię i nazwisko.</p>
+
+      <p class="center"><strong>Toma Sakamoto.</strong></p>
+
+      <p>Policjant spojrzał na drugiego funkcjonariusza.</p>
+
+      <p class="dialogue">– Kto to dopisał?</p>
+
+      <p>Mężczyzna nie odpowiedział.</p>
+
+      <p>Obaj wiedzieli, że zeszyt został odnaleziony przed przybyciem ekipy poszukiwawczej.</p>
+
+      <p>Nie było tam nikogo, kto mógłby go uzupełnić.</p>
+
+      <p>Po kilku dniach sprawa została zamknięta.</p>
+
+      <p>Mizunashi wróciło do swojego codziennego życia.</p>
+
+      <p>Mieszkańcy ponownie zaczęli spotykać się w sklepie, rozmawiać o pogodzie i narzekać na nadchodzącą zimę.</p>
+
+      <p>Nikt nie wspominał o Tomie.</p>
+
+      <p>Nikt nie mówił o Kurobane.</p>
+
+      <p>Jedynie starsza urzędniczka, która pierwszego dnia rozmawiała z młodym mężczyzną, przez długi czas trzymała w szufladzie niewielką kartkę.</p>
+
+      <p>Znajdowało się na niej osiemnaście nazwisk.</p>
+
+      <p>Ostatnie należało do Tomy.</p>
+
+      <p>Pewnej nocy, dokładnie o drugiej, kobieta obudziła się z powodu dziwnego dźwięku.</p>
+
+      <p>Dochodził zza okna.</p>
+
+      <p class="center"><em>Gachi.</em></p>
+      <p class="center"><em>Gachi.</em></p>
+
+      <p>Podeszła do szyby.</p>
+
+      <p>Na drodze nie było nikogo.</p>
+
+      <p>Jednak po drugiej stronie ulicy, pomiędzy budynkami, stała ogromna sylwetka.</p>
+
+      <p>Kobieta odsunęła się od okna.</p>
+
+      <p>Nie krzyknęła.</p>
+
+      <p>Nie próbowała uciekać.</p>
+
+      <p>Przez długą chwilę patrzyła na nią w milczeniu.</p>
+
+      <p>W końcu zrozumiała, co było w tej postaci najbardziej przerażające.</p>
+
+      <p>Nie wyglądała, jakby szukała kolejnej ofiary.</p>
+
+      <p>Wyglądała, jakby czegoś jej brakowało.</p>
+
+      <p>Jakby przez całe swoje istnienie próbowała odnaleźć kogoś, kto nigdy nie wróci.</p>
+
+      <p>Kobieta zamknęła zasłony.</p>
+
+      <p>Następnego ranka na drodze nie znaleziono żadnych śladów.</p>
+
+      <p>Nie było też pewności, czy ktokolwiek poza nią widział tamtej nocy coś niezwykłego.</p>
+
+      <p>W archiwum Mizunashi zachowała się jednak pewna stara fotografia.</p>
+
+      <p>Przedstawiała grupę mieszkańców Kurobane.</p>
+
+      <p>Na jej odwrocie zapisano siedemnaście nazwisk.</p>
+
+      <p>Wiele lat później ktoś dopisał pod nimi kolejne.</p>
+
+      <p>Osiemnaste.</p>
+
+      <p>A obok niego niewielkie zdanie:</p>
+
+      <p class="center"><em>W końcu ktoś nas policzył.</em></p>
+
+      <p class="ending">KONIEC.</p>
+
+    </article>
+  </main>
+
+  <nav class="navigation">
+    <a href="index.html#books">← POWRÓT DO BIBLIOTEKI</a>
+    <a href="wzrok.html">POPRZEDNIA NOWELA</a>
+    <a href="#top">NA GÓRĘ ↑</a>
+  </nav>
+
+  <section class="comments-area">
+    <h3>KOMENTARZE</h3>
+
+    <script src="https://giscus.app/client.js"
+      data-repo="NTsukishiro/n-tsukishiro-site"
+      data-repo-id="R_kgDOV5ZR5g"
+      data-category="General"
+      data-category-id="DIC_kwDOV5ZR5s4DL1EZ"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="purple_dark"
+      data-lang="pl"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </section>
+
+  <footer class="site-footer">
+    <a href="index.html">N. TSUKISHIRO</a>
+    <span>© 2026 N. TSUKISHIRO</span>
+    <a href="#top">NA GÓRĘ ↑</a>
+  </footer>
+
+  <button id="backToTop" aria-label="Wróć na górę">↑</button>
+
+  <script>
+    let fontSize = 19;
+    let lineHeight = 1.9;
+
+    const story = document.getElementById("storyText");
+
+    document.getElementById("fontDown").addEventListener("click", () => {
+      fontSize = Math.max(14, fontSize - 1);
+      story.style.fontSize = fontSize + "px";
+    });
+
+    document.getElementById("fontUp").addEventListener("click", () => {
+      fontSize = Math.min(28, fontSize + 1);
+      story.style.fontSize = fontSize + "px";
+    });
+
+    document.getElementById("lineDown").addEventListener("click", () => {
+      lineHeight = Math.max(1.4, lineHeight - 0.1);
+      story.style.lineHeight = lineHeight;
+    });
+
+    document.getElementById("lineUp").addEventListener("click", () => {
+      lineHeight = Math.min(2.5, lineHeight + 0.1);
+      story.style.lineHeight = lineHeight;
+    });
+
+    const progressBar = document.getElementById("progressBar");
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const progress = scrollable > 0
+        ? (window.scrollY / scrollable) * 100
+        : 0;
+
+      progressBar.style.width = progress + "%";
+
+      if (window.scrollY > 400) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
+</body>
+</html>
