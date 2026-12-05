@@ -7,871 +7,635 @@
 <title>Archiwum Gunmy | N. Tsukishiro</title>
 
 <style>
-:root {
-    --bg: #050505;
-    --panel: #0c0c0c;
-    --panel2: #111;
-    --text: #dedede;
-    --muted: #858585;
-    --line: #292929;
-    --accent: #b7a98b;
-    --water: #354c58;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.7;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-header {
-    padding: 22px 8%;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.logo {
-    font-size: 13px;
-    letter-spacing: 4px;
-    color: var(--accent);
-}
-
-nav {
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: #aaa;
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-nav a:hover {
-    color: white;
-}
-
-.hero {
-    max-width: 950px;
-    margin: 100px auto 80px;
-    padding: 0 25px;
-    text-align: center;
-}
-
-.eyebrow {
-    color: var(--accent);
-    letter-spacing: 5px;
-    font-size: 11px;
-    text-transform: uppercase;
-}
-
-h1 {
-    font-size: clamp(38px, 7vw, 76px);
-    font-weight: normal;
-    letter-spacing: 7px;
-    margin: 20px 0;
-}
-
-.hero p {
-    max-width: 720px;
-    margin: 25px auto;
-    color: #aaa;
-    font-size: 16px;
-}
-
-.warning {
-    color: #777;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-top: 40px;
-}
-
-main {
-    max-width: 1150px;
-    margin: auto;
-    padding: 0 25px 100px;
-}
-
-section {
-    margin: 90px 0;
-}
-
-.section-heading {
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 15px;
-    margin-bottom: 30px;
-}
-
-.section-heading span {
-    color: var(--accent);
-    font-size: 11px;
-    letter-spacing: 4px;
-}
-
-h2 {
-    font-size: 27px;
-    font-weight: normal;
-    letter-spacing: 2px;
-    margin: 8px 0 0;
-}
-
-h3 {
-    font-weight: normal;
-    letter-spacing: 1px;
-    font-size: 19px;
-}
-
-.intro-text {
-    color: #aaa;
-    max-width: 850px;
-}
-
-.map-wrap {
-    background: #080808;
-    border: 1px solid var(--line);
-    padding: 15px;
-    overflow: hidden;
-}
-
-.map {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.region {
-    fill: #101010;
-    stroke: #49443a;
-    stroke-width: 1.5;
-}
-
-.region-label {
-    fill: #777;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.map-title {
-    fill: #b7a98b;
-    font-size: 16px;
-    letter-spacing: 4px;
-}
-
-.map-note {
-    fill: #777;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.water {
-    fill: none;
-    stroke: var(--water);
-    stroke-width: 5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: .8;
-}
-
-.lake {
-    fill: #263d49;
-    stroke: #607986;
-    stroke-width: 2;
-}
-
-.map-point {
-    fill: var(--accent);
-    stroke: #080808;
-    stroke-width: 3;
-}
-
-.map-point-small {
-    fill: #aaa;
-    stroke: #080808;
-    stroke-width: 2;
-}
-
-.map-label {
-    fill: #dedede;
-    font-size: 13px;
-    pointer-events: none;
-}
-
-.map-sublabel {
-    fill: #999;
-    font-size: 10px;
-    pointer-events: none;
-}
-
-.map-link {
-    cursor: pointer;
-}
-
-.map-link:hover .map-point {
-    fill: white;
-    r: 9;
-}
-
-.map-link:focus {
-    outline: none;
-}
-
-.map-link:focus .map-point {
-    stroke: white;
-    stroke-width: 3;
-}
-
-.external-boundary {
-    stroke: #777;
-    stroke-width: 1.5;
-    stroke-dasharray: 6 6;
-    fill: none;
-}
-
-.legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    margin-top: 20px;
-    color: #999;
-    font-size: 12px;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-
-.legend-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-}
-
-.legend-water {
-    width: 22px;
-    height: 3px;
-    background: var(--water);
-}
-
-.legend-external {
-    width: 22px;
-    border-top: 1px dashed #888;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 15px;
-}
-
-.entry {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    padding: 23px;
-    transition: .2s;
-}
-
-.entry:hover {
-    border-color: #655d4d;
-    background: #101010;
-}
-
-.entry small {
-    color: var(--accent);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.entry h3 {
-    margin: 12px 0;
-}
-
-.entry p {
-    color: #999;
-    font-size: 14px;
-    margin-bottom: 0;
-}
-
-.entry-link {
-    display: inline-block;
-    margin-top: 17px;
-    color: var(--accent);
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.record {
-    border-left: 1px solid #554e40;
-    padding: 5px 0 20px 25px;
-    margin: 0 0 25px 5px;
-}
-
-.record-date {
-    color: var(--accent);
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.record p {
-    color: #999;
-    max-width: 800px;
-}
-
-.document {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.document span:first-child {
-    color: #ccc;
-}
-
-.document span:last-child {
-    color: #777;
-    font-size: 12px;
-    text-align: right;
-}
-
-.note {
-    border: 1px solid #39352d;
-    background: #0a0907;
-    padding: 25px;
-    color: #aaa;
-    font-style: italic;
-}
-
-footer {
-    border-top: 1px solid var(--line);
-    padding: 35px 20px;
-    text-align: center;
-    color: #666;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-footer a {
-    color: var(--accent);
-}
-
-@media (max-width: 650px) {
-    header {
-        justify-content: center;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 14px;
-    }
-
-    .hero {
-        margin-top: 65px;
-    }
-
-    .map-wrap {
-        padding: 5px;
-    }
-
-    .map-label {
-        font-size: 15px;
-    }
-
-    .document {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-    .document span:last-child {
-        text-align: left;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#080808;color:#d0ccc4;font-family:Georgia,"Times New Roman",serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.topbar{position:fixed;top:0;left:0;width:100%;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:rgba(5,5,5,.96);border-bottom:1px solid #292929}
+.brand{font-family:Arial,sans-serif;font-size:11px;letter-spacing:4px}
+.topbar nav{display:flex;gap:22px;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#89837a}
+.topbar nav a:hover,footer a:hover{color:#fff}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 70px;border-bottom:1px solid #292929;background:radial-gradient(ellipse at center,#27231e 0%,#080808 68%)}
+.eyebrow,.section-label,.small-label{font-family:Arial,sans-serif;font-size:10px;letter-spacing:4px;color:#887f70;text-transform:uppercase}
+.hero h1{margin:25px 0 15px;font-size:clamp(38px,8vw,82px);font-weight:normal;letter-spacing:9px;color:#e4dfd5}
+.hero .subtitle{font-family:Arial,sans-serif;font-size:11px;letter-spacing:4px;color:#999187;text-transform:uppercase}
+.hero .access{margin-top:65px;font-family:Arial,sans-serif;font-size:9px;letter-spacing:3px;color:#6d675e}
+.container{width:min(1000px,88%);margin:auto}
+section.content-section{padding:85px 0;border-bottom:1px solid #242424}
+.intro h2,.section-heading h2{font-size:29px;font-weight:normal;color:#e0dbd2;margin:15px 0 28px}
+.intro p{max-width:780px;margin-bottom:18px;color:#aaa59c;font-size:15px}
+.final-line{margin-top:35px;color:#d7d0c5!important;font-style:italic}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}
+.section-heading h2{margin-bottom:0}
+.section-heading>span{font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#716c64}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.category{display:block;padding:25px;min-height:140px;border:1px solid #292929;background:#0c0c0c;transition:.25s}
+.category:hover{border-color:#777064;background:#11100e;transform:translateY(-2px)}
+.category .number{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#716b61;margin-bottom:12px}
+.category h3{font-size:20px;font-weight:normal;color:#ded8ce}
+.category p{margin-top:5px;font-size:13px;color:#817c74}
+.map-frame{padding:25px;background:#0b0b0a;border:1px solid #33302b}
+.map-title{display:flex;justify-content:space-between;gap:15px;margin-bottom:20px;font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#8d8578}
+.map-svg{display:block;width:100%;height:auto;background:#10100f;border:1px solid #282722}
+.map-region{fill:#24221d;stroke:#625a4c;stroke-width:2;transition:.2s}
+.map-region.alt{fill:#1b1b18}
+.map-region:hover{fill:#302c24}
+.map-region-label{fill:#b7ad9c;font-family:Georgia,serif;font-size:16px;letter-spacing:2px;text-anchor:middle;pointer-events:none}
+.map-city{fill:#e0d6c5;stroke:#080808;stroke-width:2}
+.map-point{fill:#a88c65;stroke:#080808;stroke-width:2}
+.map-water{fill:none;stroke:#607b80;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.map-lake{fill:#30474b;stroke:#718b8e;stroke-width:2}
+.map-text{fill:#d2c9b9;font-family:Arial,sans-serif;font-size:11px}
+.map-muted{fill:#777064;font-family:Arial,sans-serif;font-size:10px}
+.map-link{cursor:pointer}
+.map-link:hover .map-point,.map-link:focus .map-point{fill:#e4c28e;stroke:#fff;stroke-width:3}
+.map-link:focus{outline:none}
+.map-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;font-family:Arial,sans-serif;font-size:10px;color:#999187}
+.legend-item{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#a88c65}
+.dot.capital{background:#e0d6c5}
+.dot.water{background:#607b80}
+.dot.external{background:#aaa398}
+.map-caption{margin-top:20px;color:#777168;font-size:12px;font-style:italic}
+.records{display:flex;flex-direction:column}
+.record{display:grid;grid-template-columns:150px 1fr;gap:25px;padding:25px 0;border-top:1px solid #292929}
+.record:last-child{border-bottom:1px solid #292929}
+.record-date{font-family:Arial,sans-serif;font-size:9px;letter-spacing:1px;color:#81796e;padding-top:5px}
+.record-content h3{font-size:20px;font-weight:normal;color:#d9d3c9;margin-bottom:7px}
+.record-content p{font-size:14px;color:#918c83}
+.record-tag{display:inline-block;margin-top:12px;font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#9c8d75;text-transform:uppercase}
+.status{display:inline-block;margin-top:10px;padding:3px 8px;border:1px solid #39352e;color:#a99a81;font-family:Arial,sans-serif;font-size:9px;letter-spacing:1px}
+.story-link{display:inline-block;margin-top:12px;padding-bottom:2px;border-bottom:1px solid #776b59;color:#c5b69d;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.2s}
+.story-link:hover{color:#fff;border-color:#fff}
+.notice{margin:65px 0;padding:35px;border:1px solid #39332b;background:#0d0c0a;text-align:center}
+.notice small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:3px;color:#887b66;margin-bottom:18px}
+.notice p{color:#b6afa3;font-size:15px;font-style:italic}
+footer{padding:40px 20px;text-align:center;color:#625e57;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px}
+footer a{color:#aaa398}
+@media(max-width:650px){
+.topbar{padding:14px 5%}
+.topbar nav{gap:10px;font-size:8px}
+.brand{font-size:9px;letter-spacing:2px}
+.hero h1{letter-spacing:4px}
+.category-grid{grid-template-columns:1fr}
+.record{grid-template-columns:1fr;gap:8px}
+.section-heading{align-items:start;flex-direction:column}
+.map-frame{padding:10px}
+.map-region-label{font-size:13px}
+.map-text{font-size:9px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <a class="logo" href="index.html">N. TSUKISHIRO</a>
-
-    <nav>
-        <a href="index.html">Strona główna</a>
-        <a href="#mapa">Mapa</a>
-        <a href="#sprawy">Sprawy</a>
-        <a href="#legendy">Legendy</a>
-        <a href="#dokumenty">Dokumenty</a>
-        <a href="#chronologia">Chronologia</a>
-    </nav>
+<header class="topbar">
+  <a class="brand" href="index.html">N. TSUKISHIRO</a>
+  <nav>
+    <a href="#wstep">Wstęp</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#sprawy">Sprawy</a>
+    <a href="#dokumenty">Akta</a>
+  </nav>
 </header>
 
-<div class="hero">
-    <div class="eyebrow">Dokumentacja regionalna · Archiwum prywatne</div>
-    <h1>GUNMA</h1>
-
-    <p>
-        Od wielu lat na terenie prefektury Gunma dochodzi do niewyjaśnionych
-        zdarzeń. Tajemnicze zaginięcia, niewyjaśnione morderstwa, odnajdywane
-        w odległych miejscach przedmioty oraz relacje świadków, których
-        zeznania często wzajemnie sobie przeczą.
-    </p>
-
-    <p>
-        Niniejsze archiwum gromadzi informacje dotyczące miejsc, osób,
-        legend i wydarzeń związanych z prefekturą. Nie wszystkie dokumenty
-        są kompletne. Niektóre informacje pozostają niepotwierdzone,
-        a część materiałów może zawierać sprzeczne zeznania.
-    </p>
-
-    <div class="warning">
-        NIE KAŻDA SPRAWA DOCZEKAŁA SIĘ WYJAŚNIENIA.
-        NIE KAŻDA POWINNA GO DOCZEKAĆ.
-    </div>
-</div>
+<section class="hero">
+  <div class="eyebrow">Dokumentacja prefektury</div>
+  <h1>ARCHIWUM GUNMY</h1>
+  <div class="subtitle">Rejestr zdarzeń niewyjaśnionych</div>
+  <div class="access">ARCHIWUM OTWARTE · DOSTĘP PUBLICZNY</div>
+</section>
 
 <main>
 
-<section id="mapa">
-    <div class="section-heading">
-        <span>01 / GEOGRAFIA</span>
-        <h2>Mapa prefektury</h2>
-    </div>
+<section class="content-section intro" id="wstep">
+  <div class="container">
+    <div class="section-label">Wprowadzenie · Dokument 001</div>
+    <h2>Prefektura Gunma</h2>
 
-    <p class="intro-text">
-        Schematyczna mapa Gunmy. Zaznaczono na niej najważniejsze
-        miejscowości, obszary związane z udokumentowanymi wydarzeniami
-        oraz lokalizacje znajdujące się poza granicami prefektury.
-        Kliknij oznaczone punkty, aby przejść do powiązanej historii.
-    </p>
+    <p>Od wielu lat na terenie prefektury Gunma dochodzi do niewyjaśnionych zdarzeń. Tajemnicze zaginięcia, niewyjaśnione morderstwa, odnajdywane w odległych miejscach przedmioty oraz relacje świadków, których zeznania często wzajemnie sobie przeczą.</p>
 
-    <div class="map-wrap">
-        <svg class="map" viewBox="0 0 900 690"
-             xmlns="http://www.w3.org/2000/svg"
-             role="img" aria-label="Schematyczna mapa prefektury Gunma">
+    <p>Niektóre sprawy zostają zamknięte z braku dowodów. Inne nigdy nie trafiają do oficjalnych rejestrów. Są również takie, o których mieszkańcy wolą nie rozmawiać.</p>
 
-            <text x="450" y="35" text-anchor="middle" class="map-title">
-                PREFEKTURA GUNMA
-            </text>
+    <p>Wśród lokalnej społeczności od pokoleń krążą opowieści o miejscach, których nie ma na mapach, postaciach pojawiających się po zmroku i wydarzeniach, które z czasem zaczęły przypominać jedynie stare legendy.</p>
 
-            <!-- Granice regionów -->
-            <path class="region"
-                d="M300 75 L540 65 L640 160 L535 250 L350 230 L250 160 Z"/>
-            <path class="region"
-                d="M110 175 L300 75 L350 230 L310 380 L105 350 Z"/>
-            <path class="region"
-                d="M310 380 L350 230 L535 250 L650 380 L540 510 L320 510 Z"/>
-            <path class="region"
-                d="M535 250 L640 160 L790 245 L790 430 L650 470 L650 380 Z"/>
-            <path class="region"
-                d="M320 510 L540 510 L650 470 L700 570 L550 635 L300 620 L190 550 Z"/>
+    <p>Archiwum Gunmy powstało, aby zebrać te historie, dokumenty i świadectwa w jednym miejscu.</p>
 
-            <!-- Nazwy regionów -->
-            <text x="440" y="125" text-anchor="middle" class="region-label">
-                HOKUSHIN
-            </text>
-            <text x="190" y="260" text-anchor="middle" class="region-label">
-                SEIHOKU
-            </text>
-            <text x="440" y="345" text-anchor="middle" class="region-label">
-                CHŪŌ
-            </text>
-            <text x="700" y="330" text-anchor="middle" class="region-label">
-                TŌHOKU
-            </text>
-            <text x="470" y="575" text-anchor="middle" class="region-label">
-                NANSŌ
-            </text>
-
-            <!-- Granica zachodnia -->
-            <path class="external-boundary" d="M90 95 L90 570"/>
-
-            <text x="28" y="85" class="map-sublabel">
-                POZA GUNMĄ
-            </text>
-
-            <!-- Kapliczka poza granicą Gunmy -->
-            <g class="map-link" tabindex="0" role="link"
-               aria-label="Przejdź do opowieści Hinako"
-               onclick="location.href='hinako.html'"
-               onkeydown="if(event.key==='Enter'||event.key===' '){location.href='hinako.html'}">
-
-                <circle cx="48" cy="315" r="7" class="map-point"/>
-                <text x="18" y="290" class="map-label">Kapliczka</text>
-                <text x="18" y="304" class="map-sublabel">rodzinna Hinako</text>
-            </g>
-
-            <text x="105" y="595" class="map-sublabel">
-                Granica prefektury
-            </text>
-
-            <!-- Rzeka Shirogawa: poprowadzona wolną przestrzenią,
-                 z dala od podpisów i znaczników -->
-            <path class="water"
-                d="M590 95
-                   C615 145 600 185 625 220
-                   C650 260 625 295 645 335
-                   C665 375 630 410 640 445
-                   C650 485 610 520 620 555"/>
-
-            <!-- Jezioro Tsukimi obok lokacji trzech małp -->
-            <ellipse class="lake" cx="190" cy="405" rx="49" ry="25"/>
-            <text x="190" y="409" text-anchor="middle"
-                  class="map-sublabel">TSUKIMI</text>
-            <text x="190" y="444" text-anchor="middle"
-                  class="map-sublabel">Jezioro</text>
-
-            <!-- Trzy małpy, góry Seihoku -->
-            <g class="map-link" tabindex="0" role="link"
-               aria-label="Przejdź do opowieści Wzrok, Słuch, Mowa"
-               onclick="location.href='wzrok.html'"
-               onkeydown="if(event.key==='Enter'||event.key===' '){location.href='wzrok.html'}">
-
-                <circle cx="135" cy="365" r="7" class="map-point"/>
-                <text x="112" y="340" class="map-label">Góry Seihoku</text>
-                <text x="112" y="352" class="map-sublabel">Trzy małpy</text>
-            </g>
-
-            <!-- Kurobane -->
-            <g class="map-link" tabindex="0" role="link"
-               aria-label="Przejdź do opowieści Gashadokuro"
-               onclick="location.href='gashadokuro.html'"
-               onkeydown="if(event.key==='Enter'||event.key===' '){location.href='gashadokuro.html'}">
-
-                <circle cx="390" cy="165" r="7" class="map-point"/>
-                <text x="410" y="160" class="map-label">Kurobane</text>
-                <text x="410" y="176" class="map-sublabel">Hokushin</text>
-            </g>
-
-            <!-- Kirisawa: tylko Szczur jest klikalny -->
-            <g class="map-link" tabindex="0" role="link"
-               aria-label="Przejdź do opowieści Szczur"
-               onclick="location.href='szczur.html'"
-               onkeydown="if(event.key==='Enter'||event.key===' '){location.href='szczur.html'}">
-
-                <circle cx="245" cy="290" r="7" class="map-point"/>
-                <text x="265" y="286" class="map-label">Kirisawa</text>
-                <text x="265" y="302" class="map-sublabel">Dom rodzinny Hinako</text>
-            </g>
-
-            <!-- Mizunashi -->
-            <g class="map-link" tabindex="0" role="link"
-               aria-label="Przejdź do opowieści Gashadokuro"
-               onclick="location.href='gashadokuro.html'"
-               onkeydown="if(event.key==='Enter'||event.key===' '){location.href='gashadokuro.html'}">
-
-                <circle cx="715" cy="280" r="7" class="map-point"/>
-                <text x="735" y="276" class="map-label">Mizunashi</text>
-                <text x="735" y="292" class="map-sublabel">Tōhoku</text>
-            </g>
-
-            <!-- Stolica -->
-            <circle cx="445" cy="410" r="7" class="map-point-small"/>
-            <text x="465" y="405" class="map-label">Shinkawa</text>
-            <text x="465" y="421" class="map-sublabel">Stolica prefektury</text>
-
-            <!-- Takasaki -->
-            <g class="map-link" tabindex="0" role="link"
-               aria-label="Przejdź do opowieści Drugie Oko"
-               onclick="location.href='drugie-oko.html'"
-               onkeydown="if(event.key==='Enter'||event.key===' '){location.href='drugie-oko.html'}">
-
-                <circle cx="420" cy="550" r="7" class="map-point"/>
-                <text x="440" y="546" class="map-label">Takasaki</text>
-                <text x="440" y="562" class="map-sublabel">Nansō</text>
-            </g>
-
-            <text x="700" y="620" class="map-sublabel">
-                Rzeka Shirogawa
-            </text>
-        </svg>
-    </div>
-
-    <div class="legend">
-        <div class="legend-item">
-            <span class="legend-dot"></span>
-            <span>Miejsce powiązane z opowieścią</span>
-        </div>
-        <div class="legend-item">
-            <span class="legend-water"></span>
-            <span>Rzeka / zbiornik wodny</span>
-        </div>
-        <div class="legend-item">
-            <span class="legend-external"></span>
-            <span>Granica prefektury</span>
-        </div>
-    </div>
-
-    <p class="intro-text">
-        Uwaga: mapa ma charakter orientacyjny. Położenie niektórych
-        obiektów jest przybliżone i może zostać doprecyzowane
-        w kolejnych dokumentach archiwum.
-    </p>
+    <p class="final-line">Nie każda sprawa doczekała się wyjaśnienia. Nie każda powinna go doczekać.</p>
+  </div>
 </section>
 
-<section id="sprawy">
+<section class="content-section" id="dzialy">
+  <div class="container">
     <div class="section-heading">
-        <span>02 / REJESTR</span>
-        <h2>Sprawy i zdarzenia</h2>
+      <div>
+        <div class="section-label">Struktura archiwum</div>
+        <h2>Spis działów</h2>
+      </div>
+      <span>01 — 06</span>
     </div>
 
-    <div class="grid">
+    <div class="category-grid">
+      <a href="#mapa" class="category"><span class="number">DZIAŁ 01</span><h3>Mapa prefektury</h3><p>Regiony, miejscowości i lokalizacje wydarzeń.</p></a>
+      <a href="#sprawy" class="category"><span class="number">DZIAŁ 02</span><h3>Sprawy</h3><p>Zaginięcia, śmierci i niewyjaśnione zdarzenia.</p></a>
+      <a href="#legendy" class="category"><span class="number">DZIAŁ 03</span><h3>Legendy</h3><p>Podania, lokalne wierzenia i przekazy ustne.</p></a>
+      <a href="#dokumenty" class="category"><span class="number">DZIAŁ 04</span><h3>Dokumenty</h3><p>Listy, fotografie, raporty i wycinki prasowe.</p></a>
+      <a href="#chronologia" class="category"><span class="number">DZIAŁ 05</span><h3>Chronologia</h3><p>Daty i wydarzenia odnotowane na przestrzeni lat.</p></a>
+      <a href="#uwagi" class="category"><span class="number">DZIAŁ 06</span><h3>Uwagi archiwalne</h3><p>Brakujące informacje i sprzeczne zeznania.</p></a>
+    </div>
+  </div>
+</section>
 
-        <article class="entry">
-            <small>Kirisawa · Seihoku</small>
-            <h3>Sprawa rodziny Rena</h3>
-            <p>
-                Dokumentacja dotycząca śmierci rodziców Rena,
-                okoliczności odnalezienia dziecka oraz późniejszych
-                wydarzeń związanych z jego rodziną.
-            </p>
-            <a class="entry-link" href="szczur.html">Powiązane: SZCZUR</a>
+<!-- MAPA PREFEKTURY -->
+
+<section class="content-section" id="mapa">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">Dział 01 · Geografia</div>
+        <h2>Mapa prefektury Gunma</h2>
+      </div>
+      <span>MAPA ROBOCZA · 002</span>
+    </div>
+
+    <div class="map-frame">
+      <div class="map-title">
+        <span>PREFEKTURA GUNMA</span>
+        <span>UKŁAD REGIONÓW</span>
+      </div>
+
+      <svg class="map-svg" viewBox="0 0 700 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematyczna mapa prefektury Gunma z pięcioma regionami, miejscami opowieści, rzeką i jeziorem">
+
+        <defs>
+          <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+            <path d="M25 0H0V25" fill="none" stroke="#292821" stroke-width=".6"/>
+          </pattern>
+        </defs>
+
+        <rect width="700" height="650" fill="url(#grid)"/>
+
+        <!-- PIĘĆ REGIONÓW -->
+        <path class="map-region" d="M190 45 L390 35 L490 115 L430 225 L280 220 L170 145 Z"/>
+        <path class="map-region alt" d="M65 150 L170 145 L280 220 L250 350 L110 370 L45 270 Z"/>
+        <path class="map-region" d="M280 220 L430 225 L505 335 L390 430 L250 350 Z"/>
+        <path class="map-region alt" d="M430 225 L490 115 L610 185 L650 320 L505 335 Z"/>
+        <path class="map-region" d="M110 370 L250 350 L390 430 L505 335 L610 430 L500 565 L300 600 L145 510 Z"/>
+
+        <text class="map-region-label" x="330" y="115">HOKUSHIN</text>
+        <text class="map-region-label" x="145" y="255">SEIHOKU</text>
+        <text class="map-region-label" x="365" y="325">CHŪŌ</text>
+        <text class="map-region-label" x="555" y="255">TŌHOKU</text>
+        <text class="map-region-label" x="350" y="515">NANSŌ</text>
+
+        <!-- GRANICA ZACHODNIA GUNMY -->
+        <path d="M45 150 L45 270 L65 350 L110 370"
+              fill="none" stroke="#8b8172" stroke-width="1.5"
+              stroke-dasharray="5 5"/>
+
+        <!-- GŁÓWNA RZEKA SHIROGAWA
+             Przebieg przesunięty na wolną przestrzeń po prawej stronie,
+             aby nie przecinał nazw regionów, miejscowości ani opisów. -->
+        <path class="map-water"
+              d="M455 65
+                 C475 115 455 155 490 195
+                 C520 230 495 270 525 315
+                 C550 355 520 390 555 430
+                 C575 470 550 510 565 550"/>
+
+        <text class="map-text" x="535" y="465">Rzeka</text>
+        <text class="map-text" x="535" y="478">Shirogawa</text>
+
+        <!-- JEZIORO TSUKIMI: OBOK GÓRSKIEJ LOKACJI TRZECH MAŁP -->
+        <ellipse class="map-lake" cx="105" cy="245" rx="31" ry="18"/>
+        <text class="map-text" x="55" y="278">Jezioro Tsukimi</text>
+
+        <!-- GÓRSKA LOKALIZACJA TRZECH MAŁP -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do opowieści Wzrok, Słuch, Mowa" onclick="location.href='wzrok.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='wzrok.html'">
+          <circle class="map-point" cx="115" cy="205" r="7"/>
+          <text class="map-text" x="45" y="175">Góry Seihoku</text>
+          <text class="map-muted" x="45" y="188">Trzy małpy ↗</text>
+        </g>
+
+        <!-- KUROBANE -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Gashadokuro" onclick="location.href='gashadokuro.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='gashadokuro.html'">
+          <circle class="map-point" cx="320" cy="165" r="7"/>
+          <text class="map-text" x="333" y="171">Kurobane ↗</text>
+        </g>
+
+        <!-- KIRISAWA: JEDYNY LINK PROWADZI DO SZCZURA -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Szczura" onclick="location.href='szczur.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='szczur.html'">
+          <circle class="map-point" cx="185" cy="285" r="7"/>
+          <text class="map-text" x="195" y="290">Kirisawa ↗</text>
+        </g>
+
+        <!-- MIZUNASHI -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Gashadokuro" onclick="location.href='gashadokuro.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='gashadokuro.html'">
+          <circle class="map-point" cx="555" cy="290" r="7"/>
+          <text class="map-text" x="565" y="305">Mizunashi ↗</text>
+        </g>
+
+        <!-- SHINKAWA -->
+        <circle class="map-city" cx="365" cy="380" r="8"/>
+        <text class="map-text" x="378" y="386">Shinkawa</text>
+
+        <!-- TAKASAKI W ŚRODKOWEJ CZĘŚCI NANSŌ -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Drugiego oka" onclick="location.href='drugie-oko.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='drugie-oko.html'">
+          <circle class="map-point" cx="350" cy="475" r="7"/>
+          <text class="map-text" x="365" y="480">Takasaki ↗</text>
+        </g>
+
+        <!-- KAPLICZKA RODZINY HINAKO: POZA LEWĄ GRANICĄ GUNMY -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do historii Hinako" onclick="location.href='hinako.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='hinako.html'">
+          <circle class="map-point" cx="20" cy="405" r="7"/>
+          <text class="map-text" x="8" y="428">Kapliczka</text>
+          <text class="map-muted" x="8" y="441">Hinako ↗</text>
+        </g>
+
+        <text class="map-muted" x="25" y="620">MAPA SCHEMATYCZNA · POŁOŻENIE ROBOCZE</text>
+        <text class="map-muted" x="510" y="620">ARCHIWUM GUNMY</text>
+      </svg>
+
+      <div class="map-legend">
+        <div class="legend-item"><span class="dot capital"></span>Stolica prefektury</div>
+        <div class="legend-item"><span class="dot"></span>Miejsce związane z opowieścią</div>
+        <div class="legend-item"><span class="dot water"></span>Woda</div>
+        <div class="legend-item"><span class="dot external"></span>Miejsce poza Gunmą</div>
+      </div>
+
+      <p class="map-caption">
+        Kliknij oznaczone miejscowości lub lokalizacje, aby przejść do powiązanej opowieści. Mapa jest schematyczna, a położenie obiektów ma charakter orientacyjny.
+      </p>
+    </div>
+
+    <div style="margin-top:35px">
+      <div class="section-label">Indeks lokalizacji</div>
+
+      <div class="records">
+
+        <article class="record">
+          <div class="record-date">HOKUSHIN</div>
+          <div class="record-content">
+            <h3>Kurobane</h3>
+            <p>Opuszczona osada związana z wydarzeniami z 1908 roku. Miejsce akcji noweli „Gashadokuro”.</p>
+            <a class="story-link" href="gashadokuro.html">Otwórz Gashadokuro</a>
+          </div>
         </article>
 
-        <article class="entry">
-            <small>Kirisawa · Seihoku</small>
-            <h3>Zaginięcie Hinako</h3>
-            <p>
-                Zaginięcie Hinako odnotowane w związku z wydarzeniami
-                przedstawionymi w opowieści SZCZUR. Sprawa pozostaje
-                powiązana z jego rodzinnym domem w Kirisawie.
-            </p>
-            <a class="entry-link" href="szczur.html">Powiązane: SZCZUR</a>
+        <article class="record">
+          <div class="record-date">SEIHOKU</div>
+          <div class="record-content">
+            <h3>Kirisawa</h3>
+            <p>Miejscowość, w której rozgrywają się wydarzenia powieści „Szczur”. Znajduje się tu również dom rodzinny Hinako.</p>
+            <a class="story-link" href="szczur.html">Otwórz Szczura</a>
+          </div>
         </article>
 
-        <article class="entry">
-            <small>Poza Gunmą</small>
+        <article class="record">
+          <div class="record-date">SEIHOKU · GÓRY</div>
+          <div class="record-content">
+            <h3>Górska okolica i jezioro Tsukimi</h3>
+            <p>Obszar związany z wydarzeniami opowieści o trzech małpach. Jezioro Tsukimi znajduje się w pobliżu górskiej lokacji związanej z tą historią.</p>
+            <a class="story-link" href="wzrok.html">Otwórz Wzrok, Słuch, Mowa</a>
+          </div>
+        </article>
+
+        <article class="record">
+          <div class="record-date">TŌHOKU</div>
+          <div class="record-content">
+            <h3>Mizunashi</h3>
+            <p>Miejscowość związana z historią Tomy Sakamoto i sprawą Kurobane.</p>
+            <a class="story-link" href="gashadokuro.html">Otwórz Gashadokuro</a>
+          </div>
+        </article>
+
+        <article class="record">
+          <div class="record-date">CHŪŌ</div>
+          <div class="record-content">
+            <h3>Shinkawa</h3>
+            <p>Stolica prefektury Gunma. Szczegóły dotyczące miasta nie zostały jeszcze opracowane.</p>
+            <span class="record-tag">STOLICA PREFEKTURY</span>
+          </div>
+        </article>
+
+        <article class="record">
+          <div class="record-date">NANSŌ</div>
+          <div class="record-content">
+            <h3>Takasaki</h3>
+            <p>Miejsce wydarzeń noweli „Drugie oko”. Położone w centralnej części regionu Nansō.</p>
+            <a class="story-link" href="drugie-oko.html">Otwórz Drugie oko</a>
+          </div>
+        </article>
+
+        <article class="record">
+          <div class="record-date">POZA GUNMĄ</div>
+          <div class="record-content">
             <h3>Rodzinna kapliczka Hinako</h3>
-            <p>
-                Kapliczka związana z rodziną Hinako, położona nieznacznie
-                poza zachodnią granicą prefektury. Jej historia
-                została opisana w osobnej opowieści.
-            </p>
-            <a class="entry-link" href="hinako.html">Powiązane: HINAKO</a>
+            <p>Kapliczka związana z historią rodziny Hinako. Znajduje się nieznacznie poza zachodnią granicą prefektury Gunma.</p>
+            <a class="story-link" href="hinako.html">Otwórz historię Hinako</a>
+          </div>
         </article>
 
-        <article class="entry">
-            <small>Kurobane · Hokushin</small>
-            <h3>Ostatnia noc Kurobane</h3>
-            <p>
-                Zdarzenia z 12 lutego 1908 roku. Dokumentacja obejmuje
-                siedemnaście nazwisk oraz relacje dotyczące
-                opuszczonej osady.
-            </p>
-            <a class="entry-link" href="gashadokuro.html">Powiązane: GASHADOKURO</a>
-        </article>
-
-        <article class="entry">
-            <small>Mizunashi · Tōhoku</small>
-            <h3>Śledztwo Tomy Sakamoto</h3>
-            <p>
-                Współczesne wydarzenia związane z ponownym zainteresowaniem
-                sprawą Kurobane i dochodzeniem prowadzonym przez Tomę Sakamoto.
-            </p>
-            <a class="entry-link" href="gashadokuro.html">Powiązane: GASHADOKURO</a>
-        </article>
-
-        <article class="entry">
-            <small>Takasaki · Nansō</small>
-            <h3>Sprawa Drugiego Oka</h3>
-            <p>
-                Współczesna sprawa związana z figurką Darumy,
-                Akirą oraz jego siostrą Yumi.
-            </p>
-            <a class="entry-link" href="drugie-oko.html">Powiązane: DRUGIE OKO</a>
-        </article>
-
-        <article class="entry">
-            <small>Seihoku · Góry</small>
-            <h3>Trzy małpy</h3>
-            <p>
-                Zbiór relacji i znalezisk związanych z górskim obszarem
-                Seihoku oraz jeziorem Tsukimi. Część materiałów
-                ma postać odręcznych karteczek.
-            </p>
-            <a class="entry-link" href="wzrok.html">Powiązane: WZROK, SŁUCH, MOWA</a>
-        </article>
-
+      </div>
     </div>
+  </div>
 </section>
 
-<section id="legendy">
+<!-- SPRAWY -->
+
+<section class="content-section" id="sprawy">
+  <div class="container">
     <div class="section-heading">
-        <span>03 / FOLKLOR</span>
-        <h2>Legendy i przekazy</h2>
+      <div>
+        <div class="section-label">Dział 02 · Rejestr</div>
+        <h2>Sprawy niewyjaśnione</h2>
+      </div>
+      <span>AKTA ZDARZEŃ</span>
     </div>
 
-    <div class="grid">
+    <div class="records">
 
-        <article class="entry">
-            <small>Hokushin · Kurobane</small>
-            <h3>Gashadokuro</h3>
-            <p>
-                Legenda o olbrzymim szkielecie i wydarzeniach
-                wiązanych z opuszczoną osadą Kurobane.
-            </p>
-        </article>
+      <article class="record">
+        <div class="record-date">1908</div>
+        <div class="record-content">
+          <h3>Sprawa Kurobane</h3>
+          <p>Wydarzenia związane z opuszczeniem osady Kurobane, śmiercią jej mieszkańców oraz późniejszymi doniesieniami o tajemniczej postaci widywanej w okolicy.</p>
+          <a class="story-link" href="gashadokuro.html">Powiązana opowieść: Gashadokuro</a>
+        </div>
+      </article>
 
-        <article class="entry">
-            <small>Seihoku · Góry i jezioro Tsukimi</small>
-            <h3>Trzy małpy</h3>
-            <p>
-                Przekaz związany z zasadą niewidzenia, niesłyszenia
-                i niemówienia. W archiwum zachowały się również
-                notatki odnalezione w pobliżu jeziora.
-            </p>
-        </article>
+      <article class="record">
+        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-content">
+          <h3>Śmierć rodziców Rena</h3>
+          <p>Rodzice Rena zostali odnalezieni martwi. Okoliczności ich śmierci oraz wydarzenia poprzedzające odnalezienie dziecka stanowią część sprawy związanej z powieścią „Szczur”.</p>
+          <a class="story-link" href="szczur.html">Powiązana opowieść: Szczur</a>
+        </div>
+      </article>
 
-        <article class="entry">
-            <small>Nansō · Takasaki</small>
-            <h3>Daruma</h3>
-            <p>
-                Tradycyjna figurka, której znaczenie w lokalnych
-                wydarzeniach wykracza poza zwykły symbol szczęścia.
-            </p>
-        </article>
+      <article class="record">
+        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-content">
+          <h3>Zaginięcie Hinako</h3>
+          <p>Hinako zniknął w okolicznościach związanych z wydarzeniami przedstawionymi w powieści „Szczur”. Jego zaginięcie stanowi część sprawy rozgrywającej się w Kirisawie. Dalsze losy mężczyzny pozostają nieznane.</p>
+          <a class="story-link" href="szczur.html">Powiązana opowieść: Szczur</a>
+        </div>
+      </article>
+
+      <article class="record">
+        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-content">
+          <h3>Zaginięcie matki Hinako</h3>
+          <p>W archiwum odnotowano zaginięcie matki Hinako. Szczegóły sprawy, data oraz okoliczności zniknięcia wymagają uzupełnienia.</p>
+          <a class="story-link" href="hinako.html">Powiązana opowieść: Hinako</a>
+        </div>
+      </article>
+
+      <article class="record">
+        <div class="record-date">CZASY WSPÓŁCZESNE</div>
+        <div class="record-content">
+          <h3>Sprawa figurki Darumy</h3>
+          <p>Przedmiot związany z opowieścią „Drugie oko”. Z pozoru zwyczajna figurka staje się częścią historii o pragnieniu, pamięci i konsekwencjach dokonanych wyborów.</p>
+          <a class="story-link" href="drugie-oko.html">Powiązana opowieść: Drugie oko</a>
+        </div>
+      </article>
 
     </div>
+  </div>
 </section>
 
-<section id="dokumenty">
+<!-- LEGENDY I WIERZENIA -->
+
+<section class="content-section" id="legendy">
+  <div class="container">
     <div class="section-heading">
-        <span>04 / MATERIAŁY</span>
+      <div>
+        <div class="section-label">Dział 03 · Folklor</div>
+        <h2>Legendy i wierzenia</h2>
+      </div>
+      <span>PRZEKAZY USTNE</span>
+    </div>
+
+    <div class="records">
+
+      <article class="record">
+        <div class="record-date">HOKUSHIN</div>
+        <div class="record-content">
+          <h3>Gashadokuro</h3>
+          <p>Legenda o olbrzymim szkielecie powstałym z kości ludzi, którzy zmarli z głodu. Według przekazów jego obecność zdradza dźwięk przypominający szczękanie zębami.</p>
+          <a class="story-link" href="gashadokuro.html">Powiązana opowieść: Gashadokuro</a>
+        </div>
+      </article>
+
+      <article class="record">
+        <div class="record-date">SEIHOKU · GÓRY</div>
+        <div class="record-content">
+          <h3>Trzy małpy</h3>
+          <p>Wierzenie związane z trzema małpami, z których każda zasłania inną część twarzy. Jedna nie widzi zła, druga go nie słyszy, a trzecia o nim nie mówi.</p>
+          <p style="margin-top:12px">Motyw trzech małp stanowi podstawę opowieści „Wzrok, Słuch, Mowa”. Lokalna wersja przekazu wiąże się z górską okolicą i jeziorem Tsukimi.</p>
+          <a class="story-link" href="wzrok.html">Powiązana opowieść: Wzrok, Słuch, Mowa</a>
+        </div>
+      </article>
+
+      <article class="record">
+        <div class="record-date">NANSŌ · TAKASAKI</div>
+        <div class="record-content">
+          <h3>Figurka Darumy</h3>
+          <p>Tradycyjna figurka przedstawiająca Darumę, związana z życzeniami i postanowieniami. W opowieści „Drugie oko” staje się symbolem pragnienia, którego spełnienie ma swoją cenę.</p>
+          <a class="story-link" href="drugie-oko.html">Powiązana opowieść: Drugie oko</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- DOKUMENTY -->
+
+<section class="content-section" id="dokumenty">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">Dział 04 · Materiały</div>
         <h2>Dokumenty archiwalne</h2>
+      </div>
+      <span>REJESTR DOKUMENTÓW</span>
     </div>
 
-    <div class="document">
-        <span>Lista siedemnastu nazwisk z Kurobane</span>
-        <span>GASHADOKURO · 1908</span>
-    </div>
+    <div class="records">
 
-    <div class="document">
-        <span>Karteczki odnalezione w pobliżu jeziora Tsukimi</span>
-        <span>WZROK, SŁUCH, MOWA</span>
-    </div>
+      <article class="record">
+        <div class="record-date">1908</div>
+        <div class="record-content">
+          <h3>Wykaz siedemnastu nazwisk</h3>
+          <p>Lista nazwisk związana z mieszkańcami Kurobane. Dokument pojawia się w materiałach dotyczących sprawy Gashadokuro.</p>
+          <a class="story-link" href="gashadokuro.html">Powiązana opowieść: Gashadokuro</a>
+        </div>
+      </article>
 
-    <div class="document">
-        <span>Dokumentacja dotycząca rodziny Rena</span>
-        <span>SZCZUR</span>
-    </div>
+      <article class="record">
+        <div class="record-date">WIEK NIEUSTALONY</div>
+        <div class="record-content">
+          <h3>Karteczki znad jeziora</h3>
+          <p>Małe kartki z zapisanymi wiadomościami, związane z wydarzeniami opowieści o trzech małpach. Ich autorzy, dokładna data powstania oraz pierwotne przeznaczenie pozostają nieustalone.</p>
+          <p style="margin-top:10px">Zachowane fragmenty dokumentacji sugerują, że karteczki stanowiły istotny element wydarzeń rozgrywających się w górskiej okolicy Seihoku.</p>
+          <a class="story-link" href="wzrok.html">Powiązana opowieść: Wzrok, Słuch, Mowa</a>
+        </div>
+      </article>
 
-    <div class="document">
-        <span>Materiały dotyczące zaginięcia Hinako</span>
-        <span>SZCZUR</span>
-    </div>
+      <article class="record">
+        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-content">
+          <h3>Dokumentacja rodziny Rena</h3>
+          <p>Materiały dotyczące śmierci rodziców Rena i późniejszego odnalezienia chłopca.</p>
+          <a class="story-link" href="szczur.html">Powiązana opowieść: Szczur</a>
+        </div>
+      </article>
 
-    <div class="document">
-        <span>Dokumentacja rodzinna i kapliczka Hinako</span>
-        <span>HINAKO</span>
-    </div>
+      <article class="record">
+        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-content">
+          <h3>Akta zaginięcia Hinako</h3>
+          <p>Niekompletne informacje dotyczące zaginięcia Hinako, odnotowanego w sprawie związanej z wydarzeniami powieści „Szczur”.</p>
+          <a class="story-link" href="szczur.html">Powiązana opowieść: Szczur</a>
+        </div>
+      </article>
 
-    <div class="document">
-        <span>Materiały dotyczące figurki Darumy</span>
-        <span>DRUGIE OKO</span>
-    </div>
+      <article class="record">
+        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-content">
+          <h3>Dokumentacja rodzinna Hinako</h3>
+          <p>Materiały związane z rodziną Hinako oraz kapliczką położoną poza zachodnią granicą Gunmy.</p>
+          <a class="story-link" href="hinako.html">Powiązana opowieść: Hinako</a>
+        </div>
+      </article>
 
-    <div class="note" style="margin-top:30px;">
-        Nie wszystkie dokumenty zostały udostępnione.
-        Część materiałów pozostaje niekompletna, a ich pochodzenie
-        nie zawsze można jednoznacznie ustalić.
+      <article class="record">
+        <div class="record-date">CZASY WSPÓŁCZESNE</div>
+        <div class="record-content">
+          <h3>Dokumentacja figurki Darumy</h3>
+          <p>Materiały i przedmiot związane z historią „Drugie oko”.</p>
+          <a class="story-link" href="drugie-oko.html">Powiązana opowieść: Drugie oko</a>
+        </div>
+      </article>
+
     </div>
+  </div>
 </section>
 
-<section id="chronologia">
+<!-- CHRONOLOGIA -->
+
+<section class="content-section" id="chronologia">
+  <div class="container">
     <div class="section-heading">
-        <span>05 / OŚ CZASU</span>
-        <h2>Chronologia zdarzeń</h2>
+      <div>
+        <div class="section-label">Dział 05 · Czas</div>
+        <h2>Chronologia wydarzeń</h2>
+      </div>
+      <span>OŚ CZASU</span>
     </div>
 
-    <div class="record">
-        <div class="record-date">12 LUTEGO 1908</div>
-        <h3>Ostatnia noc Kurobane</h3>
-        <p>
-            Zdarzenia w opuszczonej osadzie Kurobane.
-            Zachowane materiały obejmują siedemnaście nazwisk
-            oraz relacje dotyczące tajemniczej istoty.
-        </p>
-    </div>
+    <div class="records">
 
-    <div class="record">
+      <article class="record">
+        <div class="record-date">12.02.1908</div>
+        <div class="record-content">
+          <h3>Ostatnia noc Kurobane</h3>
+          <p>Data związana z wydarzeniami, które stały się podstawą późniejszych opowieści o opuszczonej osadzie.</p>
+          <a class="story-link" href="gashadokuro.html">Gashadokuro</a>
+        </div>
+      </article>
+
+      <article class="record">
         <div class="record-date">CZASY WSPÓŁCZESNE</div>
-        <h3>Śledztwo Tomy Sakamoto</h3>
-        <p>
-            Toma Sakamoto trafia do Mizunashi i rozpoczyna
-            dochodzenie związane z Kurobane. Dawne wydarzenia
-            ponownie stają się przedmiotem zainteresowania.
-        </p>
-    </div>
+        <div class="record-content">
+          <h3>Śledztwo Tomy Sakamoto</h3>
+          <p>Toma Sakamoto trafia do Mizunashi i prowadzi dochodzenie związane z Kurobane. Dawne wydarzenia ponownie stają się przedmiotem zainteresowania.</p>
+          <a class="story-link" href="gashadokuro.html">Gashadokuro</a>
+        </div>
+      </article>
 
-    <div class="record">
+      <article class="record">
         <div class="record-date">CZASY WSPÓŁCZESNE</div>
-        <h3>Sprawa Drugiego Oka</h3>
-        <p>
-            W Takasaki dochodzi do wydarzeń związanych z Akirą,
-            Yumi i figurką Darumy.
-        </p>
-    </div>
+        <div class="record-content">
+          <h3>Wydarzenia w Takasaki</h3>
+          <p>Historia związana z figurką Darumy, życzeniem Akiry i wydarzeniami przedstawionymi w noweli „Drugie oko”.</p>
+          <a class="story-link" href="drugie-oko.html">Drugie oko</a>
+        </div>
+      </article>
 
-    <div class="record">
+      <article class="record">
         <div class="record-date">CZASY WSPÓŁCZESNE</div>
-        <h3>Wydarzenia w Kirisawie</h3>
-        <p>
-            Sprawa Rena, śmierć jego rodziców oraz zaginięcie Hinako.
-            Wydarzenia te stanowią część historii przedstawionej
-            w opowieści SZCZUR.
-        </p>
-    </div>
+        <div class="record-content">
+          <h3>Wydarzenia w Kirisawie</h3>
+          <p>Okres, w którym rozgrywa się historia Rena przedstawiona w powieści „Szczur”. W ramach tych wydarzeń odnotowano również zaginięcie Hinako.</p>
+          <a class="story-link" href="szczur.html">Szczur</a>
+        </div>
+      </article>
 
-    <div class="record">
-        <div class="record-date">DWA LATA PRZED WYDARZENIAMI SZCZURA</div>
-        <h3>Historia Hinako</h3>
-        <p>
-            Wydarzenia związane z rodzinną kapliczką Hinako,
-            położoną poza zachodnią granicą Gunmy.
-        </p>
-    </div>
+      <article class="record">
+        <div class="record-date">DWA LATA PRZED SZCZUREM</div>
+        <div class="record-content">
+          <h3>Wydarzenia związane z Hinako</h3>
+          <p>Historia Hinako rozgrywa się przed wydarzeniami przedstawionymi w powieści „Szczur”. Obejmuje wątki związane z jego rodziną i kapliczką położoną poza granicami Gunmy.</p>
+          <a class="story-link" href="hinako.html">Hinako — Tam, gdzie kończy się pamięć</a>
+        </div>
+      </article>
 
-    <div class="record">
+      <article class="record">
         <div class="record-date">CZAS NIEPOTWIERDZONY</div>
-        <h3>Wzrok, Słuch, Mowa</h3>
-        <p>
-            Zdarzenia w górach regionu Seihoku oraz materiały
-            związane z jeziorem Tsukimi. Dokładna data pozostaje
-            nieustalona.
-        </p>
+        <div class="record-content">
+          <h3>Wydarzenia w górach Seihoku</h3>
+          <p>Nieustalony okres wydarzeń związanych z trzema małpami, górską okolicą i jeziorem Tsukimi. Dokładna data pozostaje nieznana.</p>
+          <a class="story-link" href="wzrok.html">Wzrok, Słuch, Mowa</a>
+        </div>
+      </article>
+
     </div>
+  </div>
+</section>
+
+<!-- UWAGI -->
+
+<section class="content-section" id="uwagi">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">Dział 06 · Adnotacje</div>
+        <h2>Uwagi archiwalne</h2>
+      </div>
+      <span>NOTATKI</span>
+    </div>
+
+    <div class="notice">
+      <small>INFORMACJA DLA BADACZY</small>
+      <p>Nie wszystkie materiały zostały udostępnione. Część dokumentów pozostaje niekompletna, a niektóre wpisy wymagają ponownej weryfikacji.</p>
+    </div>
+
+    <div class="records">
+      <article class="record">
+        <div class="record-date">ADNOTACJA 001</div>
+        <div class="record-content">
+          <h3>Sprzeczne zeznania</h3>
+          <p>W niektórych sprawach relacje świadków nie pokrywają się z zachowaną dokumentacją.</p>
+        </div>
+      </article>
+
+      <article class="record">
+        <div class="record-date">ADNOTACJA 002</div>
+        <div class="record-content">
+          <h3>Brakujące materiały</h3>
+          <p>Część akt nie zawiera wszystkich stron lub załączników. Przyczyny braków nie zostały ustalone.</p>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 
 </main>
 
 <footer>
-    <p>ARCHIWUM GUNMY · N. TSUKISHIRO</p>
-    <p>Nie wszystkie historie zostały zapisane.</p>
-    <a href="index.html">POWRÓT DO STRONY GŁÓWNEJ</a>
+  <p>ARCHIWUM GUNMY · N. TSUKISHIRO</p>
+  <p style="margin-top:12px"><a href="index.html">POWRÓT DO STRONY GŁÓWNEJ</a></p>
 </footer>
 
 </body>
