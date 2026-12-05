@@ -7,446 +7,81 @@
 <title>Archiwum Gunmy | N. Tsukishiro</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: #080808;
-  color: #d0ccc4;
-  font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.8;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 20;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 7%;
-  background: rgba(5,5,5,.96);
-  border-bottom: 1px solid #292929;
-}
-
-.brand {
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 4px;
-}
-
-.topbar nav {
-  display: flex;
-  gap: 22px;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #89837a;
-}
-
-.topbar nav a:hover,
-footer a:hover {
-  color: #fff;
-}
-
-.hero {
-  min-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 120px 20px 70px;
-  border-bottom: 1px solid #292929;
-  background:
-    radial-gradient(ellipse at center, #27231e 0%, #080808 68%);
-}
-
-.eyebrow,
-.section-label,
-.small-label {
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #887f70;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  margin: 25px 0 15px;
-  font-size: clamp(38px, 8vw, 82px);
-  font-weight: normal;
-  letter-spacing: 9px;
-  color: #e4dfd5;
-}
-
-.hero .subtitle {
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #999187;
-  text-transform: uppercase;
-}
-
-.hero .access {
-  margin-top: 65px;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: #6d675e;
-}
-
-.container {
-  width: min(1000px, 88%);
-  margin: auto;
-}
-
-section.content-section {
-  padding: 85px 0;
-  border-bottom: 1px solid #242424;
-}
-
-.intro h2,
-.section-heading h2 {
-  font-size: 29px;
-  font-weight: normal;
-  color: #e0dbd2;
-  margin: 15px 0 28px;
-}
-
-.intro p {
-  max-width: 780px;
-  margin-bottom: 18px;
-  color: #aaa59c;
-  font-size: 15px;
-}
-
-.final-line {
-  margin-top: 35px;
-  color: #d7d0c5 !important;
-  font-style: italic;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 20px;
-  margin-bottom: 38px;
-}
-
-.section-heading h2 {
-  margin-bottom: 0;
-}
-
-.section-heading > span {
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #716c64;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.category {
-  display: block;
-  padding: 25px;
-  min-height: 140px;
-  border: 1px solid #292929;
-  background: #0c0c0c;
-  transition: .25s;
-}
-
-.category:hover {
-  border-color: #777064;
-  background: #11100e;
-  transform: translateY(-2px);
-}
-
-.category .number {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #716b61;
-  margin-bottom: 12px;
-}
-
-.category h3 {
-  font-size: 20px;
-  font-weight: normal;
-  color: #ded8ce;
-}
-
-.category p {
-  margin-top: 5px;
-  font-size: 13px;
-  color: #817c74;
-}
-
-.map-frame {
-  padding: 25px;
-  background: #0b0b0a;
-  border: 1px solid #33302b;
-}
-
-.map-title {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 20px;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #8d8578;
-}
-
-.map-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #10100f;
-  border: 1px solid #282722;
-}
-
-.map-region {
-  fill: #24221d;
-  stroke: #625a4c;
-  stroke-width: 2;
-}
-
-.map-region.alt {
-  fill: #1b1b18;
-}
-
-.map-region:hover {
-  fill: #302c24;
-}
-
-.map-region-label {
-  fill: #b7ad9c;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  letter-spacing: 2px;
-  text-anchor: middle;
-}
-
-.map-city {
-  fill: #e0d6c5;
-  stroke: #080808;
-  stroke-width: 2;
-}
-
-.map-point {
-  fill: #a88c65;
-  stroke: #080808;
-  stroke-width: 2;
-}
-
-.map-text {
-  fill: #d2c9b9;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-}
-
-.map-muted {
-  fill: #777064;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-}
-
-.map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 20px;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  color: #999187;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  display: inline-block;
-  border-radius: 50%;
-  background: #a88c65;
-}
-
-.dot.capital {
-  background: #e0d6c5;
-}
-
-.map-caption {
-  margin-top: 20px;
-  color: #777168;
-  font-size: 12px;
-  font-style: italic;
-}
-
-.records {
-  display: flex;
-  flex-direction: column;
-}
-
-.record {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  gap: 25px;
-  padding: 25px 0;
-  border-top: 1px solid #292929;
-}
-
-.record:last-child {
-  border-bottom: 1px solid #292929;
-}
-
-.record-date {
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #81796e;
-  padding-top: 5px;
-}
-
-.record-content h3 {
-  font-size: 20px;
-  font-weight: normal;
-  color: #d9d3c9;
-  margin-bottom: 7px;
-}
-
-.record-content p {
-  font-size: 14px;
-  color: #918c83;
-}
-
-.record-tag {
-  display: inline-block;
-  margin-top: 12px;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #9c8d75;
-  text-transform: uppercase;
-}
-
-.status {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 3px 8px;
-  border: 1px solid #39352e;
-  color: #a99a81;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-.notice {
-  margin: 65px 0;
-  padding: 35px;
-  border: 1px solid #39332b;
-  background: #0d0c0a;
-  text-align: center;
-}
-
-.notice small {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: #887b66;
-  margin-bottom: 18px;
-}
-
-.notice p {
-  color: #b6afa3;
-  font-size: 15px;
-  font-style: italic;
-}
-
-footer {
-  padding: 40px 20px;
-  text-align: center;
-  color: #625e57;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-footer a {
-  color: #aaa398;
-}
-
-@media (max-width: 650px) {
-  .topbar {
-    padding: 14px 5%;
-  }
-
-  .topbar nav {
-    gap: 10px;
-    font-size: 8px;
-  }
-
-  .brand {
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-
-  .hero h1 {
-    letter-spacing: 4px;
-  }
-
-  .category-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .record {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .section-heading {
-    align-items: start;
-    flex-direction: column;
-  }
-
-  .map-frame {
-    padding: 10px;
-  }
-
-  .map-region-label {
-    font-size: 13px;
-  }
-
-  .map-text {
-    font-size: 9px;
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#080808;color:#d0ccc4;font-family:Georgia,"Times New Roman",serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.topbar{position:fixed;top:0;left:0;width:100%;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 7%;background:rgba(5,5,5,.96);border-bottom:1px solid #292929}
+.brand{font-family:Arial,sans-serif;font-size:11px;letter-spacing:4px}
+.topbar nav{display:flex;gap:22px;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#89837a}
+.topbar nav a:hover,footer a:hover{color:#fff}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 70px;border-bottom:1px solid #292929;background:radial-gradient(ellipse at center,#27231e 0%,#080808 68%)}
+.eyebrow,.section-label,.small-label{font-family:Arial,sans-serif;font-size:10px;letter-spacing:4px;color:#887f70;text-transform:uppercase}
+.hero h1{margin:25px 0 15px;font-size:clamp(38px,8vw,82px);font-weight:normal;letter-spacing:9px;color:#e4dfd5}
+.hero .subtitle{font-family:Arial,sans-serif;font-size:11px;letter-spacing:4px;color:#999187;text-transform:uppercase}
+.hero .access{margin-top:65px;font-family:Arial,sans-serif;font-size:9px;letter-spacing:3px;color:#6d675e}
+.container{width:min(1000px,88%);margin:auto}
+section.content-section{padding:85px 0;border-bottom:1px solid #242424}
+.intro h2,.section-heading h2{font-size:29px;font-weight:normal;color:#e0dbd2;margin:15px 0 28px}
+.intro p{max-width:780px;margin-bottom:18px;color:#aaa59c;font-size:15px}
+.final-line{margin-top:35px;color:#d7d0c5!important;font-style:italic}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}
+.section-heading h2{margin-bottom:0}
+.section-heading>span{font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#716c64}
+.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.category{display:block;padding:25px;min-height:140px;border:1px solid #292929;background:#0c0c0c;transition:.25s}
+.category:hover{border-color:#777064;background:#11100e;transform:translateY(-2px)}
+.category .number{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#716b61;margin-bottom:12px}
+.category h3{font-size:20px;font-weight:normal;color:#ded8ce}
+.category p{margin-top:5px;font-size:13px;color:#817c74}
+.map-frame{padding:25px;background:#0b0b0a;border:1px solid #33302b}
+.map-title{display:flex;justify-content:space-between;gap:15px;margin-bottom:20px;font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#8d8578}
+.map-svg{display:block;width:100%;height:auto;background:#10100f;border:1px solid #282722}
+.map-region{fill:#24221d;stroke:#625a4c;stroke-width:2;transition:.2s}
+.map-region.alt{fill:#1b1b18}
+.map-region:hover{fill:#302c24}
+.map-region-label{fill:#b7ad9c;font-family:Georgia,serif;font-size:16px;letter-spacing:2px;text-anchor:middle;pointer-events:none}
+.map-city{fill:#e0d6c5;stroke:#080808;stroke-width:2}
+.map-point{fill:#a88c65;stroke:#080808;stroke-width:2}
+.map-water{fill:none;stroke:#607b80;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.map-lake{fill:#30474b;stroke:#718b8e;stroke-width:2}
+.map-text{fill:#d2c9b9;font-family:Arial,sans-serif;font-size:11px}
+.map-muted{fill:#777064;font-family:Arial,sans-serif;font-size:10px}
+.map-link{cursor:pointer}
+.map-link:hover .map-point,.map-link:focus .map-point{fill:#e4c28e;stroke:#fff;stroke-width:3}
+.map-link:focus{outline:none}
+.map-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;font-family:Arial,sans-serif;font-size:10px;color:#999187}
+.legend-item{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#a88c65}
+.dot.capital{background:#e0d6c5}
+.dot.water{background:#607b80}
+.map-caption{margin-top:20px;color:#777168;font-size:12px;font-style:italic}
+.records{display:flex;flex-direction:column}
+.record{display:grid;grid-template-columns:150px 1fr;gap:25px;padding:25px 0;border-top:1px solid #292929}
+.record:last-child{border-bottom:1px solid #292929}
+.record-date{font-family:Arial,sans-serif;font-size:9px;letter-spacing:1px;color:#81796e;padding-top:5px}
+.record-content h3{font-size:20px;font-weight:normal;color:#d9d3c9;margin-bottom:7px}
+.record-content p{font-size:14px;color:#918c83}
+.record-tag{display:inline-block;margin-top:12px;font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;color:#9c8d75;text-transform:uppercase}
+.status{display:inline-block;margin-top:10px;padding:3px 8px;border:1px solid #39352e;color:#a99a81;font-family:Arial,sans-serif;font-size:9px;letter-spacing:1px}
+.story-link{display:inline-block;margin-top:12px;padding-bottom:2px;border-bottom:1px solid #776b59;color:#c5b69d;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.2s}
+.story-link:hover{color:#fff;border-color:#fff}
+.notice{margin:65px 0;padding:35px;border:1px solid #39332b;background:#0d0c0a;text-align:center}
+.notice small{display:block;font-family:Arial,sans-serif;font-size:9px;letter-spacing:3px;color:#887b66;margin-bottom:18px}
+.notice p{color:#b6afa3;font-size:15px;font-style:italic}
+footer{padding:40px 20px;text-align:center;color:#625e57;font-family:Arial,sans-serif;font-size:10px;letter-spacing:2px}
+footer a{color:#aaa398}
+@media(max-width:650px){
+.topbar{padding:14px 5%}
+.topbar nav{gap:10px;font-size:8px}
+.brand{font-size:9px;letter-spacing:2px}
+.hero h1{letter-spacing:4px}
+.category-grid{grid-template-columns:1fr}
+.record{grid-template-columns:1fr;gap:8px}
+.section-heading{align-items:start;flex-direction:column}
+.map-frame{padding:10px}
+.map-region-label{font-size:13px}
+.map-text{font-size:9px}
 }
 </style>
 </head>
@@ -472,47 +107,22 @@ footer a {
 
 <main>
 
-<!-- WSTĘP -->
-
 <section class="content-section intro" id="wstep">
   <div class="container">
     <div class="section-label">Wprowadzenie · Dokument 001</div>
     <h2>Prefektura Gunma</h2>
 
-    <p>
-      Od wielu lat na terenie prefektury Gunma dochodzi do
-      niewyjaśnionych zdarzeń. Tajemnicze zaginięcia, niewyjaśnione
-      morderstwa, odnajdywane w odległych miejscach przedmioty
-      oraz relacje świadków, których zeznania często wzajemnie
-      sobie przeczą.
-    </p>
+    <p>Od wielu lat na terenie prefektury Gunma dochodzi do niewyjaśnionych zdarzeń. Tajemnicze zaginięcia, niewyjaśnione morderstwa, odnajdywane w odległych miejscach przedmioty oraz relacje świadków, których zeznania często wzajemnie sobie przeczą.</p>
 
-    <p>
-      Niektóre sprawy zostają zamknięte z braku dowodów.
-      Inne nigdy nie trafiają do oficjalnych rejestrów.
-      Są również takie, o których mieszkańcy wolą nie rozmawiać.
-    </p>
+    <p>Niektóre sprawy zostają zamknięte z braku dowodów. Inne nigdy nie trafiają do oficjalnych rejestrów. Są również takie, o których mieszkańcy wolą nie rozmawiać.</p>
 
-    <p>
-      Wśród lokalnej społeczności od pokoleń krążą opowieści
-      o miejscach, których nie ma na mapach, postaciach
-      pojawiających się po zmroku i wydarzeniach, które z czasem
-      zaczęły przypominać jedynie stare legendy.
-    </p>
+    <p>Wśród lokalnej społeczności od pokoleń krążą opowieści o miejscach, których nie ma na mapach, postaciach pojawiających się po zmroku i wydarzeniach, które z czasem zaczęły przypominać jedynie stare legendy.</p>
 
-    <p>
-      Archiwum Gunmy powstało, aby zebrać te historie,
-      dokumenty i świadectwa w jednym miejscu.
-    </p>
+    <p>Archiwum Gunmy powstało, aby zebrać te historie, dokumenty i świadectwa w jednym miejscu.</p>
 
-    <p class="final-line">
-      Nie każda sprawa doczekała się wyjaśnienia.
-      Nie każda powinna go doczekać.
-    </p>
+    <p class="final-line">Nie każda sprawa doczekała się wyjaśnienia. Nie każda powinna go doczekać.</p>
   </div>
 </section>
-
-<!-- SPIS DZIAŁÓW -->
 
 <section class="content-section" id="dzialy">
   <div class="container">
@@ -525,46 +135,17 @@ footer a {
     </div>
 
     <div class="category-grid">
-      <a href="#mapa" class="category">
-        <span class="number">DZIAŁ 01</span>
-        <h3>Mapa prefektury</h3>
-        <p>Regiony, miejscowości i lokalizacje wydarzeń.</p>
-      </a>
-
-      <a href="#sprawy" class="category">
-        <span class="number">DZIAŁ 02</span>
-        <h3>Sprawy</h3>
-        <p>Zaginięcia, śmierci i niewyjaśnione zdarzenia.</p>
-      </a>
-
-      <a href="#legendy" class="category">
-        <span class="number">DZIAŁ 03</span>
-        <h3>Legendy</h3>
-        <p>Podania, lokalne wierzenia i przekazy ustne.</p>
-      </a>
-
-      <a href="#dokumenty" class="category">
-        <span class="number">DZIAŁ 04</span>
-        <h3>Dokumenty</h3>
-        <p>Listy, fotografie, raporty i wycinki prasowe.</p>
-      </a>
-
-      <a href="#chronologia" class="category">
-        <span class="number">DZIAŁ 05</span>
-        <h3>Chronologia</h3>
-        <p>Daty i wydarzenia odnotowane na przestrzeni lat.</p>
-      </a>
-
-      <a href="#uwagi" class="category">
-        <span class="number">DZIAŁ 06</span>
-        <h3>Uwagi archiwalne</h3>
-        <p>Brakujące informacje i sprzeczne zeznania.</p>
-      </a>
+      <a href="#mapa" class="category"><span class="number">DZIAŁ 01</span><h3>Mapa prefektury</h3><p>Regiony, miejscowości i lokalizacje wydarzeń.</p></a>
+      <a href="#sprawy" class="category"><span class="number">DZIAŁ 02</span><h3>Sprawy</h3><p>Zaginięcia, śmierci i niewyjaśnione zdarzenia.</p></a>
+      <a href="#legendy" class="category"><span class="number">DZIAŁ 03</span><h3>Legendy</h3><p>Podania, lokalne wierzenia i przekazy ustne.</p></a>
+      <a href="#dokumenty" class="category"><span class="number">DZIAŁ 04</span><h3>Dokumenty</h3><p>Listy, fotografie, raporty i wycinki prasowe.</p></a>
+      <a href="#chronologia" class="category"><span class="number">DZIAŁ 05</span><h3>Chronologia</h3><p>Daty i wydarzenia odnotowane na przestrzeni lat.</p></a>
+      <a href="#uwagi" class="category"><span class="number">DZIAŁ 06</span><h3>Uwagi archiwalne</h3><p>Brakujące informacje i sprzeczne zeznania.</p></a>
     </div>
   </div>
 </section>
 
-<!-- MAPA -->
+<!-- MAPA PREFEKTURY -->
 
 <section class="content-section" id="mapa">
   <div class="container">
@@ -573,7 +154,7 @@ footer a {
         <div class="section-label">Dział 01 · Geografia</div>
         <h2>Mapa prefektury Gunma</h2>
       </div>
-      <span>MAPA ROBOCZA · 001</span>
+      <span>MAPA ROBOCZA · 002</span>
     </div>
 
     <div class="map-frame">
@@ -582,9 +163,7 @@ footer a {
         <span>UKŁAD REGIONÓW</span>
       </div>
 
-      <svg class="map-svg" viewBox="0 0 700 650"
-           xmlns="http://www.w3.org/2000/svg"
-           role="img" aria-label="Schematyczna mapa pięciu regionów Gunmy">
+      <svg class="map-svg" viewBox="0 0 700 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematyczna mapa prefektury Gunma z pięcioma regionami, miejscami opowieści, rzeką i jeziorem">
 
         <defs>
           <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
@@ -594,74 +173,75 @@ footer a {
 
         <rect width="700" height="650" fill="url(#grid)"/>
 
-        <!-- Region północny -->
-        <path class="map-region"
-          d="M190 45 L390 35 L490 115 L430 225 L280 220 L170 145 Z"/>
-
-        <!-- Region północno-zachodni -->
-        <path class="map-region alt"
-          d="M65 150 L170 145 L280 220 L250 350 L110 370 L45 270 Z"/>
-
-        <!-- Region centralny -->
-        <path class="map-region"
-          d="M280 220 L430 225 L505 335 L390 430 L250 350 Z"/>
-
-        <!-- Region wschodni -->
-        <path class="map-region alt"
-          d="M430 225 L490 115 L610 185 L650 320 L505 335 Z"/>
-
-        <!-- Region południowy -->
-        <path class="map-region"
-          d="M110 370 L250 350 L390 430 L505 335 L610 430 L500 565 L300 600 L145 510 Z"/>
+        <!-- PIĘĆ REGIONÓW -->
+        <path class="map-region" d="M190 45 L390 35 L490 115 L430 225 L280 220 L170 145 Z"/>
+        <path class="map-region alt" d="M65 150 L170 145 L280 220 L250 350 L110 370 L45 270 Z"/>
+        <path class="map-region" d="M280 220 L430 225 L505 335 L390 430 L250 350 Z"/>
+        <path class="map-region alt" d="M430 225 L490 115 L610 185 L650 320 L505 335 Z"/>
+        <path class="map-region" d="M110 370 L250 350 L390 430 L505 335 L610 430 L500 565 L300 600 L145 510 Z"/>
 
         <text class="map-region-label" x="330" y="115">HOKUSHIN</text>
         <text class="map-region-label" x="145" y="255">SEIHOKU</text>
         <text class="map-region-label" x="365" y="325">CHŪŌ</text>
         <text class="map-region-label" x="555" y="255">TŌHOKU</text>
-        <text class="map-region-label" x="350" y="505">NANSŌ</text>
+        <text class="map-region-label" x="350" y="515">NANSŌ</text>
 
-        <!-- Kirisawa -->
-        <circle class="map-point" cx="160" cy="300" r="6"/>
-        <text class="map-text" x="75" y="322">Kirisawa</text>
+        <!-- GŁÓWNA RZEKA SHIROGAWA -->
+        <path class="map-water" d="M410 70 C385 145 440 180 395 245 C365 295 405 340 350 390 C315 430 360 480 330 550"/>
+        <text class="map-text" x="420" y="245">Rzeka Shirogawa</text>
 
-        <!-- Kurobane -->
-        <circle class="map-point" cx="320" cy="165" r="6"/>
-        <text class="map-text" x="330" y="175">Kurobane</text>
+        <!-- JEZIORO Z OPOWIEŚCI O TRZECH MAŁPACH -->
+        <ellipse class="map-lake" cx="115" cy="320" rx="33" ry="19"/>
+        <text class="map-text" x="48" y="355">Jezioro</text>
+        <text class="map-text" x="48" y="369">Tsukimi</text>
 
-        <!-- Mizunashi -->
-        <circle class="map-point" cx="555" cy="290" r="6"/>
-        <text class="map-text" x="565" y="305">Mizunashi</text>
+        <!-- GÓRSKA LOKALIZACJA TRZECH MAŁP -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do opowieści Wzrok, Słuch, Mowa" onclick="location.href='wzrok.html'" onkeydown="if(event.key==='Enter')location.href='wzrok.html'">
+          <circle class="map-point" cx="115" cy="205" r="7"/>
+          <text class="map-text" x="45" y="190">Góry Seihoku</text>
+          <text class="map-muted" x="45" y="203">Trzy małpy ↗</text>
+        </g>
 
-        <!-- Shinkawa -->
+        <!-- KUROBANE -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Gashadokuro" onclick="location.href='gashadokuro.html'" onkeydown="if(event.key==='Enter')location.href='gashadokuro.html'">
+          <circle class="map-point" cx="320" cy="165" r="7"/>
+          <text class="map-text" x="333" y="171">Kurobane ↗</text>
+        </g>
+
+        <!-- KIRISAWA -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Szczura" onclick="location.href='szczur.html'" onkeydown="if(event.key==='Enter')location.href='szczur.html'">
+          <circle class="map-point" cx="185" cy="285" r="7"/>
+          <text class="map-text" x="195" y="290">Kirisawa ↗</text>
+        </g>
+
+        <!-- MIZUNASHI -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Gashadokuro" onclick="location.href='gashadokuro.html'" onkeydown="if(event.key==='Enter')location.href='gashadokuro.html'">
+          <circle class="map-point" cx="555" cy="290" r="7"/>
+          <text class="map-text" x="565" y="305">Mizunashi ↗</text>
+        </g>
+
+        <!-- SHINKAWA -->
         <circle class="map-city" cx="365" cy="380" r="8"/>
         <text class="map-text" x="378" y="386">Shinkawa</text>
 
-        <!-- Takasaki -->
-        <circle class="map-point" cx="285" cy="430" r="6"/>
-        <text class="map-text" x="220" y="450">Takasaki*</text>
+        <!-- TAKASAKI W ŚRODKOWEJ CZĘŚCI NANSŌ -->
+        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Drugiego oka" onclick="location.href='drugie-oko.html'" onkeydown="if(event.key==='Enter')location.href='drugie-oko.html'">
+          <circle class="map-point" cx="350" cy="475" r="7"/>
+          <text class="map-text" x="365" y="480">Takasaki ↗</text>
+        </g>
 
-        <text class="map-muted" x="35" y="620">
-          *Położenie robocze, do potwierdzenia.
-        </text>
-        <text class="map-muted" x="510" y="620">
-          MAPA SCHEMATYCZNA
-        </text>
+        <text class="map-muted" x="25" y="620">MAPA SCHEMATYCZNA · POŁOŻENIE ROBOCZE</text>
+        <text class="map-muted" x="510" y="620">ARCHIWUM GUNMY</text>
       </svg>
 
       <div class="map-legend">
-        <div class="legend-item">
-          <span class="dot capital"></span>
-          Stolica prefektury
-        </div>
-        <div class="legend-item">
-          <span class="dot"></span>
-          Miejscowość związana z opowieścią
-        </div>
+        <div class="legend-item"><span class="dot capital"></span>Stolica prefektury</div>
+        <div class="legend-item"><span class="dot"></span>Miejsce związane z opowieścią</div>
+        <div class="legend-item"><span class="dot water"></span>Woda</div>
       </div>
 
       <p class="map-caption">
-        Mapa ma charakter orientacyjny. Granice regionów i położenie
-        miejscowości mogą ulec zmianie wraz z rozwojem archiwum.
+        Kliknij oznaczone miejscowości lub lokalizacje, aby przejść do powiązanej opowieści. Mapa jest schematyczna, a położenie obiektów ma charakter orientacyjny.
       </p>
     </div>
 
@@ -669,15 +249,13 @@ footer a {
       <div class="section-label">Indeks lokalizacji</div>
 
       <div class="records">
+
         <article class="record">
           <div class="record-date">HOKUSHIN</div>
           <div class="record-content">
             <h3>Kurobane</h3>
-            <p>
-              Opuszczona osada związana z wydarzeniami z 1908 roku.
-              Miejsce akcji noweli „Gashadokuro”.
-            </p>
-            <span class="record-tag">GASHADOKURO</span>
+            <p>Opuszczona osada związana z wydarzeniami z 1908 roku. Miejsce akcji noweli „Gashadokuro”.</p>
+            <a class="story-link" href="gashadokuro.html">Otwórz Gashadokuro</a>
           </div>
         </article>
 
@@ -685,11 +263,17 @@ footer a {
           <div class="record-date">SEIHOKU</div>
           <div class="record-content">
             <h3>Kirisawa</h3>
-            <p>
-              Miejscowość, w której rozgrywają się wydarzenia
-              powieści „Szczur”.
-            </p>
-            <span class="record-tag">SZCZUR</span>
+            <p>Miejscowość, w której rozgrywają się wydarzenia powieści „Szczur”.</p>
+            <a class="story-link" href="szczur.html">Otwórz Szczura</a>
+          </div>
+        </article>
+
+        <article class="record">
+          <div class="record-date">SEIHOKU · GÓRY</div>
+          <div class="record-content">
+            <h3>Górska okolica i jezioro Tsukimi</h3>
+            <p>Obszar związany z wydarzeniami opowieści o trzech małpach. W pobliżu znajduje się jezioro, przy którym rozgrywa się część historii.</p>
+            <a class="story-link" href="wzrok.html">Otwórz Wzrok, Słuch, Mowa</a>
           </div>
         </article>
 
@@ -697,11 +281,8 @@ footer a {
           <div class="record-date">TŌHOKU</div>
           <div class="record-content">
             <h3>Mizunashi</h3>
-            <p>
-              Miejscowość związana z historią Tomy Sakamoto
-              i sprawą Kurobane.
-            </p>
-            <span class="record-tag">GASHADOKURO</span>
+            <p>Miejscowość związana z historią Tomy Sakamoto i sprawą Kurobane.</p>
+            <a class="story-link" href="gashadokuro.html">Otwórz Gashadokuro</a>
           </div>
         </article>
 
@@ -709,23 +290,17 @@ footer a {
           <div class="record-date">CHŪŌ</div>
           <div class="record-content">
             <h3>Shinkawa</h3>
-            <p>
-              Stolica prefektury Gunma. Szczegóły dotyczące miasta
-              nie zostały jeszcze opracowane.
-            </p>
+            <p>Stolica prefektury Gunma. Szczegóły dotyczące miasta nie zostały jeszcze opracowane.</p>
             <span class="record-tag">STOLICA PREFEKTURY</span>
           </div>
         </article>
 
         <article class="record">
-          <div class="record-date">DO USTALENIA</div>
+          <div class="record-date">NANSŌ</div>
           <div class="record-content">
             <h3>Takasaki</h3>
-            <p>
-              Lokalizacja związana z opowieścią „Drugie oko”.
-              Dokładne położenie na mapie pozostaje robocze.
-            </p>
-            <span class="record-tag">DRUGIE OKO</span>
+            <p>Miejsce wydarzeń noweli „Drugie oko”. Położone w centralnej części regionu Nansō.</p>
+            <a class="story-link" href="drugie-oko.html">Otwórz Drugie oko</a>
           </div>
         </article>
 
@@ -733,14 +308,11 @@ footer a {
           <div class="record-date">LOKALIZACJA NIEZNANA</div>
           <div class="record-content">
             <h3>Dom rodzinny Hinako</h3>
-            <p>
-              Miejsce związane z historią „Hinako — Tam, gdzie
-              kończy się pamięć”. Położenie nie zostało jeszcze
-              wpisane do mapy.
-            </p>
-            <span class="record-tag">HINAKO</span>
+            <p>Miejsce związane z historią „Hinako — Tam, gdzie kończy się pamięć”. Położenie nie zostało jeszcze wpisane do mapy.</p>
+            <a class="story-link" href="hinako.html">Otwórz historię Hinako</a>
           </div>
         </article>
+
       </div>
     </div>
   </div>
@@ -764,13 +336,8 @@ footer a {
         <div class="record-date">1908</div>
         <div class="record-content">
           <h3>Sprawa Kurobane</h3>
-          <p>
-            Wydarzenia związane z opuszczeniem osady Kurobane,
-            śmiercią jej mieszkańców oraz późniejszymi doniesieniami
-            o tajemniczej postaci widywanej w okolicy.
-          </p>
-          <span class="record-tag">GASHADOKURO</span>
-          <div class="status">AKTA ARCHIWALNE</div>
+          <p>Wydarzenia związane z opuszczeniem osady Kurobane, śmiercią jej mieszkańców oraz późniejszymi doniesieniami o tajemniczej postaci widywanej w okolicy.</p>
+          <a class="story-link" href="gashadokuro.html">Powiązana opowieść: Gashadokuro</a>
         </div>
       </article>
 
@@ -778,14 +345,8 @@ footer a {
         <div class="record-date">DATA NIEUSTALONA</div>
         <div class="record-content">
           <h3>Śmierć rodziców Rena</h3>
-          <p>
-            Rodzice Rena zostali odnalezieni martwi.
-            Okoliczności ich śmierci oraz wydarzenia poprzedzające
-            odnalezienie dziecka stanowią część sprawy związanej
-            z powieścią „Szczur”.
-          </p>
-          <span class="record-tag">SZCZUR</span>
-          <div class="status">SPRAWA NIEJASNA</div>
+          <p>Rodzice Rena zostali odnalezieni martwi. Okoliczności ich śmierci oraz wydarzenia poprzedzające odnalezienie dziecka stanowią część sprawy związanej z powieścią „Szczur”.</p>
+          <a class="story-link" href="szczur.html">Powiązana opowieść: Szczur</a>
         </div>
       </article>
 
@@ -793,14 +354,8 @@ footer a {
         <div class="record-date">DATA NIEUSTALONA</div>
         <div class="record-content">
           <h3>Zaginięcie Hinako</h3>
-          <p>
-            Hinako zniknął w okolicznościach związanych
-            z wydarzeniami opisanymi w historii
-            „Hinako — Tam, gdzie kończy się pamięć”.
-            Dalsze losy mężczyzny pozostają nieznane.
-          </p>
-          <span class="record-tag">HINAKO</span>
-          <div class="status">OSOBA ZAGINIONA</div>
+          <p>Hinako zniknął w okolicznościach związanych z wydarzeniami opisanymi w historii „Hinako — Tam, gdzie kończy się pamięć”. Dalsze losy mężczyzny pozostają nieznane.</p>
+          <a class="story-link" href="hinako.html">Powiązana opowieść: Hinako</a>
         </div>
       </article>
 
@@ -808,26 +363,17 @@ footer a {
         <div class="record-date">DATA NIEUSTALONA</div>
         <div class="record-content">
           <h3>Zaginięcie matki Hinako</h3>
-          <p>
-            W archiwum odnotowano zaginięcie matki Hinako.
-            Szczegóły sprawy, data oraz okoliczności zniknięcia
-            wymagają uzupełnienia.
-          </p>
-          <span class="record-tag">HINAKO</span>
-          <div class="status">BRAK DOKUMENTACJI</div>
+          <p>W archiwum odnotowano zaginięcie matki Hinako. Szczegóły sprawy, data oraz okoliczności zniknięcia wymagają uzupełnienia.</p>
+          <a class="story-link" href="hinako.html">Powiązana opowieść: Hinako</a>
         </div>
       </article>
 
       <article class="record">
-        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-date">CZASY WSPÓŁCZESNE</div>
         <div class="record-content">
-          <h3>Nieprzypisane zgłoszenia</h3>
-          <p>
-            W archiwum znajdują się wzmianki o innych zaginięciach
-            i zdarzeniach, których nie udało się jeszcze powiązać
-            z konkretnymi miejscami ani opowieściami.
-          </p>
-          <span class="record-tag">WYMAGA WERYFIKACJI</span>
+          <h3>Sprawa figurki Darumy</h3>
+          <p>Przedmiot związany z opowieścią „Drugie oko”. Z pozoru zwyczajna figurka staje się częścią historii o pragnieniu, pamięci i konsekwencjach dokonanych wyborów.</p>
+          <a class="story-link" href="drugie-oko.html">Powiązana opowieść: Drugie oko</a>
         </div>
       </article>
 
@@ -835,7 +381,7 @@ footer a {
   </div>
 </section>
 
-<!-- LEGENDY -->
+<!-- LEGENDY I WIERZENIA -->
 
 <section class="content-section" id="legendy">
   <div class="container">
@@ -853,43 +399,27 @@ footer a {
         <div class="record-date">HOKUSHIN</div>
         <div class="record-content">
           <h3>Gashadokuro</h3>
-          <p>
-            Legenda o olbrzymim szkielecie powstałym z kości
-            ludzi, którzy zmarli z głodu. Według przekazów
-            jego obecność zdradza dźwięk przypominający
-            szczękanie zębami.
-          </p>
-          <span class="record-tag">GASHADOKURO</span>
+          <p>Legenda o olbrzymim szkielecie powstałym z kości ludzi, którzy zmarli z głodu. Według przekazów jego obecność zdradza dźwięk przypominający szczękanie zębami.</p>
+          <a class="story-link" href="gashadokuro.html">Powiązana opowieść: Gashadokuro</a>
         </div>
       </article>
 
       <article class="record">
-        <div class="record-date">LOKALIZACJA NIEZNANA</div>
+        <div class="record-date">SEIHOKU · GÓRY</div>
         <div class="record-content">
           <h3>Trzy małpy</h3>
-          <p>
-            Wierzenie związane z trzema małpami, z których każda
-            zasłania inną część twarzy. Jedna nie widzi zła,
-            druga go nie słyszy, a trzecia o nim nie mówi.
-          </p>
-          <p style="margin-top:12px">
-            Motyw trzech małp stanowi podstawę opowieści
-            „Wzrok, Słuch, Mowa”. Dokładne pochodzenie lokalnego
-            przekazu w Gunmie pozostaje nieustalone.
-          </p>
-          <span class="record-tag">WZROK, SŁUCH, MOWA</span>
+          <p>Wierzenie związane z trzema małpami, z których każda zasłania inną część twarzy. Jedna nie widzi zła, druga go nie słyszy, a trzecia o nim nie mówi.</p>
+          <p style="margin-top:12px">Motyw trzech małp stanowi podstawę opowieści „Wzrok, Słuch, Mowa”. Lokalna wersja przekazu wiąże się z górską okolicą i jeziorem Tsukimi.</p>
+          <a class="story-link" href="wzrok.html">Powiązana opowieść: Wzrok, Słuch, Mowa</a>
         </div>
       </article>
 
       <article class="record">
-        <div class="record-date">DO UZUPEŁNIENIA</div>
+        <div class="record-date">NANSŌ · TAKASAKI</div>
         <div class="record-content">
-          <h3>Nieznane przekazy</h3>
-          <p>
-            Dział przeznaczony na kolejne legendy, lokalne wierzenia
-            i historie przekazywane z pokolenia na pokolenie.
-          </p>
-          <span class="record-tag">OTWARTY REJESTR</span>
+          <h3>Figurka Darumy</h3>
+          <p>Tradycyjna figurka przedstawiająca Darumę, związana z życzeniami i postanowieniami. W opowieści „Drugie oko” staje się symbolem pragnienia, którego spełnienie ma swoją cenę.</p>
+          <a class="story-link" href="drugie-oko.html">Powiązana opowieść: Drugie oko</a>
         </div>
       </article>
 
@@ -915,12 +445,18 @@ footer a {
         <div class="record-date">1908</div>
         <div class="record-content">
           <h3>Wykaz siedemnastu nazwisk</h3>
-          <p>
-            Lista nazwisk związana z mieszkańcami Kurobane.
-            Dokument pojawia się w materiałach dotyczących
-            sprawy Gashadokuro.
-          </p>
-          <span class="record-tag">GASHADOKURO</span>
+          <p>Lista nazwisk związana z mieszkańcami Kurobane. Dokument pojawia się w materiałach dotyczących sprawy Gashadokuro.</p>
+          <a class="story-link" href="gashadokuro.html">Powiązana opowieść: Gashadokuro</a>
+        </div>
+      </article>
+
+      <article class="record">
+        <div class="record-date">WIEK NIEUSTALONY</div>
+        <div class="record-content">
+          <h3>Karteczki znad jeziora</h3>
+          <p>Małe kartki z zapisanymi wiadomościami, związane z wydarzeniami opowieści o trzech małpach. Ich autorzy, dokładna data powstania oraz pierwotne przeznaczenie pozostają nieustalone.</p>
+          <p style="margin-top:10px">Zachowane fragmenty dokumentacji sugerują, że karteczki stanowiły istotny element wydarzeń rozgrywających się w górskiej okolicy Seihoku.</p>
+          <a class="story-link" href="wzrok.html">Powiązana opowieść: Wzrok, Słuch, Mowa</a>
         </div>
       </article>
 
@@ -928,11 +464,8 @@ footer a {
         <div class="record-date">DATA NIEUSTALONA</div>
         <div class="record-content">
           <h3>Dokumentacja rodziny Rena</h3>
-          <p>
-            Materiały dotyczące śmierci rodziców Rena
-            i późniejszego odnalezienia chłopca.
-          </p>
-          <span class="record-tag">SZCZUR</span>
+          <p>Materiały dotyczące śmierci rodziców Rena i późniejszego odnalezienia chłopca.</p>
+          <a class="story-link" href="szczur.html">Powiązana opowieść: Szczur</a>
         </div>
       </article>
 
@@ -940,24 +473,17 @@ footer a {
         <div class="record-date">DATA NIEUSTALONA</div>
         <div class="record-content">
           <h3>Akta zaginięcia Hinako</h3>
-          <p>
-            Niekompletne informacje dotyczące Hinako
-            oraz jego matki.
-          </p>
-          <span class="record-tag">HINAKO</span>
+          <p>Niekompletne informacje dotyczące Hinako oraz jego matki.</p>
+          <a class="story-link" href="hinako.html">Powiązana opowieść: Hinako</a>
         </div>
       </article>
 
       <article class="record">
-        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-date">CZASY WSPÓŁCZESNE</div>
         <div class="record-content">
-          <h3>Nieprzypisane fotografie</h3>
-          <p>
-            Miejsce na fotografie, których pochodzenie
-            lub przedstawione osoby nie zostały jeszcze
-            jednoznacznie ustalone.
-          </p>
-          <span class="record-tag">ARCHIWUM FOTOGRAFICZNE</span>
+          <h3>Dokumentacja figurki Darumy</h3>
+          <p>Materiały i przedmiot związane z historią „Drugie oko”.</p>
+          <a class="story-link" href="drugie-oko.html">Powiązana opowieść: Drugie oko</a>
         </div>
       </article>
 
@@ -983,23 +509,17 @@ footer a {
         <div class="record-date">12.02.1908</div>
         <div class="record-content">
           <h3>Ostatnia noc Kurobane</h3>
-          <p>
-            Data związana z wydarzeniami, które stały się
-            podstawą późniejszych opowieści o opuszczonej osadzie.
-          </p>
-          <span class="record-tag">GASHADOKURO</span>
+          <p>Data związana z wydarzeniami, które stały się podstawą późniejszych opowieści o opuszczonej osadzie.</p>
+          <a class="story-link" href="gashadokuro.html">Gashadokuro</a>
         </div>
       </article>
 
       <article class="record">
-        <div class="record-date">DWA LATA PRZED SZCZUREM</div>
+        <div class="record-date">CZASY WSPÓŁCZESNE</div>
         <div class="record-content">
-          <h3>Wydarzenia związane z Hinako</h3>
-          <p>
-            Historia Hinako rozgrywa się przed wydarzeniami
-            przedstawionymi w powieści „Szczur”.
-          </p>
-          <span class="record-tag">HINAKO</span>
+          <h3>Wydarzenia w Takasaki</h3>
+          <p>Historia związana z figurką Darumy, życzeniem Akiry i wydarzeniami przedstawionymi w noweli „Drugie oko”.</p>
+          <a class="story-link" href="drugie-oko.html">Drugie oko</a>
         </div>
       </article>
 
@@ -1007,23 +527,26 @@ footer a {
         <div class="record-date">CZASY WSPÓŁCZESNE</div>
         <div class="record-content">
           <h3>Wydarzenia w Kirisawie</h3>
-          <p>
-            Okres, w którym rozgrywa się historia Rena
-            przedstawiona w powieści „Szczur”.
-          </p>
-          <span class="record-tag">SZCZUR</span>
+          <p>Okres, w którym rozgrywa się historia Rena przedstawiona w powieści „Szczur”.</p>
+          <a class="story-link" href="szczur.html">Szczur</a>
         </div>
       </article>
 
       <article class="record">
-        <div class="record-date">DATA NIEUSTALONA</div>
+        <div class="record-date">DWA LATA PRZED SZCZUREM</div>
         <div class="record-content">
-          <h3>Wydarzenia z pozostałych akt</h3>
-          <p>
-            Chronologia pozostałych historii zostanie uzupełniona
-            w miarę ustalania ich dokładnych dat.
-          </p>
-          <span class="record-tag">DO UZUPEŁNIENIA</span>
+          <h3>Wydarzenia związane z Hinako</h3>
+          <p>Historia Hinako rozgrywa się przed wydarzeniami przedstawionymi w powieści „Szczur”.</p>
+          <a class="story-link" href="hinako.html">Hinako — Tam, gdzie kończy się pamięć</a>
+        </div>
+      </article>
+
+      <article class="record">
+        <div class="record-date">CZAS NIEPOTWIERDZONY</div>
+        <div class="record-content">
+          <h3>Wydarzenia w górach Seihoku</h3>
+          <p>Nieustalony okres wydarzeń związanych z trzema małpami, górską okolicą i jeziorem. Dokładna data pozostaje nieznana.</p>
+          <a class="story-link" href="wzrok.html">Wzrok, Słuch, Mowa</a>
         </div>
       </article>
 
@@ -1045,11 +568,7 @@ footer a {
 
     <div class="notice">
       <small>INFORMACJA DLA BADACZY</small>
-      <p>
-        Nie wszystkie materiały zostały udostępnione.
-        Część dokumentów pozostaje niekompletna,
-        a niektóre wpisy wymagają ponownej weryfikacji.
-      </p>
+      <p>Nie wszystkie materiały zostały udostępnione. Część dokumentów pozostaje niekompletna, a niektóre wpisy wymagają ponownej weryfikacji.</p>
     </div>
 
     <div class="records">
@@ -1057,10 +576,7 @@ footer a {
         <div class="record-date">ADNOTACJA 001</div>
         <div class="record-content">
           <h3>Sprzeczne zeznania</h3>
-          <p>
-            W niektórych sprawach relacje świadków nie pokrywają
-            się z zachowaną dokumentacją.
-          </p>
+          <p>W niektórych sprawach relacje świadków nie pokrywają się z zachowaną dokumentacją.</p>
         </div>
       </article>
 
@@ -1068,10 +584,7 @@ footer a {
         <div class="record-date">ADNOTACJA 002</div>
         <div class="record-content">
           <h3>Brakujące materiały</h3>
-          <p>
-            Część akt nie zawiera wszystkich stron lub załączników.
-            Przyczyny braków nie zostały ustalone.
-          </p>
+          <p>Część akt nie zawiera wszystkich stron lub załączników. Przyczyny braków nie zostały ustalone.</p>
         </div>
       </article>
     </div>
@@ -1082,9 +595,7 @@ footer a {
 
 <footer>
   <p>ARCHIWUM GUNMY · N. TSUKISHIRO</p>
-  <p style="margin-top:12px">
-    <a href="index.html">POWRÓT DO STRONY GŁÓWNEJ</a>
-  </p>
+  <p style="margin-top:12px"><a href="index.html">POWRÓT DO STRONY GŁÓWNEJ</a></p>
 </footer>
 
 </body>
