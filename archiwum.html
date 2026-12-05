@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archiwum Gunmy | N. Tsukishiro</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080808;
+      color: #d0ccc4;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 7%;
+      background: rgba(5, 5, 5, 0.94);
+      border-bottom: 1px solid #252525;
+      font-family: Arial, sans-serif;
+    }
+
+    .brand {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #d5d0c6;
+    }
+
+    .topbar nav {
+      display: flex;
+      gap: 25px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #858078;
+      text-transform: uppercase;
+    }
+
+    .topbar nav a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 25px 70px;
+      border-bottom: 1px solid #292929;
+      background:
+        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.95)),
+        radial-gradient(ellipse at center, #29251f 0%, #080808 70%);
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: #827b70;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 8vw, 88px);
+      font-weight: normal;
+      letter-spacing: 12px;
+      color: #e4dfd5;
+      margin-bottom: 18px;
+    }
+
+    .hero .subtitle {
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: #8c877f;
+      text-transform: uppercase;
+    }
+
+    .hero .intro-mark {
+      margin-top: 65px;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #68635c;
+    }
+
+    .container {
+      width: min(950px, 88%);
+      margin: auto;
+    }
+
+    .introduction {
+      padding: 100px 0;
+      border-bottom: 1px solid #242424;
+    }
+
+    .section-label {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #827b70;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .introduction h2 {
+      font-size: 30px;
+      font-weight: normal;
+      color: #e0dbd2;
+      margin-bottom: 30px;
+    }
+
+    .introduction p {
+      max-width: 760px;
+      color: #aaa59c;
+      font-size: 16px;
+      margin-bottom: 19px;
+    }
+
+    .final-line {
+      margin-top: 35px;
+      color: #d7d0c5 !important;
+      font-style: italic;
+    }
+
+    .archive-section {
+      padding: 90px 0;
+      border-bottom: 1px solid #242424;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading h2 {
+      font-size: 28px;
+      font-weight: normal;
+      color: #e0dbd2;
+    }
+
+    .section-heading span {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #716c64;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .category {
+      display: block;
+      padding: 27px;
+      min-height: 150px;
+      border: 1px solid #292929;
+      background: #0c0c0c;
+      transition: .25s;
+    }
+
+    .category:hover {
+      border-color: #777064;
+      background: #11100e;
+      transform: translateY(-2px);
+    }
+
+    .category .number {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #716b61;
+      margin-bottom: 13px;
+    }
+
+    .category h3 {
+      font-size: 21px;
+      font-weight: normal;
+      color: #d8d2c8;
+      margin-bottom: 7px;
+    }
+
+    .category p {
+      font-size: 13px;
+      color: #817c74;
+    }
+
+    .records {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .record {
+      display: grid;
+      grid-template-columns: 135px 1fr;
+      gap: 25px;
+      padding: 27px 0;
+      border-top: 1px solid #292929;
+    }
+
+    .record:last-child {
+      border-bottom: 1px solid #292929;
+    }
+
+    .record-date {
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #81796e;
+      padding-top: 5px;
+    }
+
+    .record-content h3 {
+      font-size: 20px;
+      font-weight: normal;
+      color: #d9d3c9;
+      margin-bottom: 7px;
+    }
+
+    .record-content p {
+      font-size: 14px;
+      color: #918c83;
+    }
+
+    .record-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #9c8d75;
+      text-transform: uppercase;
+    }
+
+    .notice {
+      margin: 70px 0;
+      padding: 35px;
+      border: 1px solid #39332b;
+      background: #0d0c0a;
+      text-align: center;
+    }
+
+    .notice small {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: #887b66;
+      margin-bottom: 18px;
+    }
+
+    .notice p {
+      color: #b6afa3;
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    footer {
+      padding: 40px 20px;
+      text-align: center;
+      color: #625e57;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    footer a {
+      color: #aaa398;
+    }
+
+    @media (max-width: 650px) {
+      .topbar {
+        padding: 15px 5%;
+      }
+
+      .topbar nav {
+        gap: 12px;
+        font-size: 9px;
+      }
+
+      .brand {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .hero h1 {
+        letter-spacing: 5px;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .record {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">N. TSUKISHIRO</a>
+
+    <nav>
+      <a href="#wstep">Wstęp</a>
+      <a href="#dzialy">Działy</a>
+      <a href="#ostatnie">Rejestr</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Dokumentacja prefektury</div>
+    <h1>ARCHIWUM GUNMY</h1>
+    <div class="subtitle">Rejestr zdarzeń niewyjaśnionych</div>
+    <div class="intro-mark">ARCHIWUM OTWARTE · DOSTĘP PUBLICZNY</div>
+  </section>
+
+  <main>
+
+    <section class="introduction" id="wstep">
+      <div class="container">
+        <div class="section-label">Wprowadzenie · Dokument 001</div>
+
+        <h2>Prefektura Gunma</h2>
+
+        <p>
+          Od wielu lat na terenie prefektury Gunma dochodzi do
+          niewyjaśnionych zdarzeń. Tajemnicze zaginięcia, niewyjaśnione
+          morderstwa, odnajdywane w odległych miejscach przedmioty
+          oraz relacje świadków, których zeznania często wzajemnie
+          sobie przeczą.
+        </p>
+
+        <p>
+          Niektóre sprawy zostają zamknięte z braku dowodów.
+          Inne nigdy nie trafiają do oficjalnych rejestrów.
+          Są również takie, o których mieszkańcy wolą nie rozmawiać.
+        </p>
+
+        <p>
+          Wśród lokalnej społeczności od pokoleń krążą opowieści
+          o miejscach, których nie ma na mapach, postaciach
+          pojawiających się po zmroku i wydarzeniach, które z czasem
+          zaczęły przypominać jedynie stare legendy.
+        </p>
+
+        <p>
+          Archiwum Gunmy powstało, aby zebrać te historie,
+          dokumenty i świadectwa w jednym miejscu.
+        </p>
+
+        <p class="final-line">
+          Nie każda sprawa doczekała się wyjaśnienia.
+          Nie każda powinna go doczekać.
+        </p>
+      </div>
+    </section>
+
+    <section class="archive-section" id="dzialy">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">Struktura archiwum</div>
+            <h2>Spis działów</h2>
+          </div>
+          <span>01 — 05</span>
+        </div>
+
+        <div class="category-grid">
+
+          <a href="#miejsca" class="category">
+            <span class="number">DZIAŁ 01</span>
+            <h3>Miejsca</h3>
+            <p>Osady, miasta, lasy i obszary o niejasnej historii.</p>
+          </a>
+
+          <a href="#sprawy" class="category">
+            <span class="number">DZIAŁ 02</span>
+            <h3>Sprawy</h3>
+            <p>Zaginięcia, morderstwa i niewyjaśnione zdarzenia.</p>
+          </a>
+
+          <a href="#legendy" class="category">
+            <span class="number">DZIAŁ 03</span>
+            <h3>Legendy</h3>
+            <p>Podania, lokalne wierzenia i przekazy ustne.</p>
+          </a>
+
+          <a href="#dokumenty" class="category">
+            <span class="number">DZIAŁ 04</span>
+            <h3>Dokumenty</h3>
+            <p>Listy, fotografie, raporty i wycinki prasowe.</p>
+          </a>
+
+          <a href="#chronologia" class="category">
+            <span class="number">DZIAŁ 05</span>
+            <h3>Chronologia</h3>
+            <p>Daty i wydarzenia odnotowane na przestrzeni lat.</p>
+          </a>
+
+          <a href="#ostatnie" class="category">
+            <span class="number">DODATEK</span>
+            <h3>Ostatnie wpisy</h3>
+            <p>Najnowsze materiały dodane do archiwum.</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" id="miejsca">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">Dział 01</div>
+            <h2>Miejsca</h2>
+          </div>
+          <span>REJESTR LOKALIZACJI</span>
+        </div>
+
+        <div class="records">
+          <article class="record">
+            <div class="record-date">SEI HOKU</div>
+            <div class="record-content">
+              <h3>Kirisawa</h3>
+              <p>Osada położona w zachodniej części prefektury. Miejsce wydarzeń opisanych w aktach sprawy „Szczur”.</p>
+              <span class="record-tag">W REJESTRZE</span>
+            </div>
+          </article>
+
+          <article class="record">
+            <div class="record-date">HOKUSHIN</div>
+            <div class="record-content">
+              <h3>Kurobane</h3>
+              <p>Opuszczona osada związana z wydarzeniami z 1908 roku. Wspominana w materiałach dotyczących legendy Gashadokuro.</p>
+              <span class="record-tag">OPUSZCZONA OSADA</span>
+            </div>
+          </article>
+
+          <article class="record">
+            <div class="record-date">TŌHOKU</div>
+            <div class="record-content">
+              <h3>Mizunashi</h3>
+              <p>Miejscowość związana z odnalezionymi dokumentami dotyczącymi osady Kurobane.</p>
+              <span class="record-tag">W REJESTRZE</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" id="sprawy">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">Dział 02</div>
+            <h2>Sprawy</h2>
+          </div>
+          <span>REJESTR ZDARZEŃ</span>
+        </div>
+
+        <div class="records">
+          <article class="record">
+            <div class="record-date">1908</div>
+            <div class="record-content">
+              <h3>Sprawa Kurobane</h3>
+              <p>Wydarzenia związane z zaginięciem mieszkańców osady oraz późniejszymi doniesieniami o tajemniczej postaci widywanej w okolicy.</p>
+              <span class="record-tag">GASHADOKURO</span>
+            </div>
+          </article>
+
+          <article class="record">
+            <div class="record-date">DATA NIEUSTALONA</div>
+            <div class="record-content">
+              <h3>Niekompletne akta</h3>
+              <p>Niektóre sprawy pozostają nieopisane. Ich dokumentacja zostanie uzupełniona po odnalezieniu kolejnych materiałów.</p>
+              <span class="record-tag">BRAK DANYCH</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" id="legendy">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">Dział 03</div>
+            <h2>Legendy i wierzenia</h2>
+          </div>
+          <span>PRZEKAZY USTNE</span>
+        </div>
+
+        <div class="records">
+          <article class="record">
+            <div class="record-date">HOKUSHIN</div>
+            <div class="record-content">
+              <h3>Gashadokuro</h3>
+              <p>Legenda o olbrzymim szkielecie powstałym z kości tych, którzy zmarli z głodu. Według przekazów jego obecność zdradza dźwięk przypominający szczękanie zębami.</p>
+              <span class="record-tag">LEGENDA LOKALNA</span>
+            </div>
+          </article>
+
+          <article class="record">
+            <div class="record-date">BRAK DANYCH</div>
+            <div class="record-content">
+              <h3>Nieznane przekazy</h3>
+              <p>Ten dział pozostaje otwarty na kolejne opowieści i wierzenia pochodzące z różnych części prefektury.</p>
+              <span class="record-tag">OCZEKUJE NA WPIS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" id="dokumenty">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">Dział 04</div>
+            <h2>Dokumenty</h2>
+          </div>
+          <span>MATERIAŁY ARCHIWALNE</span>
+        </div>
+
+        <div class="records">
+          <article class="record">
+            <div class="record-date">1908</div>
+            <div class="record-content">
+              <h3>Wykaz siedemnastu nazwisk</h3>
+              <p>Lista nazwisk odnaleziona w materiałach związanych z Kurobane. Pochodzenie dokumentu nie zostało jednoznacznie ustalone.</p>
+              <span class="record-tag">KOPIA DOKUMENTU</span>
+            </div>
+          </article>
+
+          <article class="record">
+            <div class="record-date">DATA NIEUSTALONA</div>
+            <div class="record-content">
+              <h3>Niekompletna fotografia</h3>
+              <p>Opis i pochodzenie fotografii oczekują na uzupełnienie.</p>
+              <span class="record-tag">MATERIAŁ NIEKOMPLETNY</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-section" id="chronologia">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">Dział 05</div>
+            <h2>Chronologia</h2>
+          </div>
+          <span>OŚ CZASU</span>
+        </div>
+
+        <div class="records">
+          <article class="record">
+            <div class="record-date">12.02.1908</div>
+            <div class="record-content">
+              <h3>Ostatnia noc Kurobane</h3>
+              <p>Data związana z wydarzeniami, które stały się podstawą późniejszych opowieści o opuszczonej osadzie.</p>
+              <span class="record-tag">POTWIERDZONE W MATERIAŁACH FABULARNYCH</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="ostatnie">
+      <div class="notice">
+        <small>INFORMACJA ARCHIWALNA</small>
+        <p>
+          Nie wszystkie materiały zostały udostępnione.
+          Część dokumentów pozostaje niekompletna,
+          a niektóre wpisy wymagają ponownej weryfikacji.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>ARCHIWUM GUNMY · N. TSUKISHIRO</p>
+    <p style="margin-top: 12px;">
+      <a href="index.html">POWRÓT DO STRONY GŁÓWNEJ</a>
+    </p>
+  </footer>
+
+</body>
+</html>
