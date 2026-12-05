@@ -164,89 +164,92 @@ footer a{color:#aaa398}
         <span>UKŁAD REGIONÓW</span>
       </div>
 
-      <svg class="map-svg" viewBox="0 0 700 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematyczna mapa prefektury Gunma z pięcioma regionami, miejscami opowieści, rzeką i jeziorem">
+      
+<svg class="map-svg" viewBox="0 0 700 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematyczna mapa prefektury Gunma z pięcioma regionami, miejscami opowieści, rzeką i jeziorem">
 
-        <defs>
-          <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
-            <path d="M25 0H0V25" fill="none" stroke="#292821" stroke-width=".6"/>
-          </pattern>
-        </defs>
+  <defs>
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0V25" fill="none" stroke="#292821" stroke-width=".6"/>
+    </pattern>
+  </defs>
 
-        <rect width="700" height="650" fill="url(#grid)"/>
+  <rect width="700" height="650" fill="url(#grid)"/>
 
-        <!-- PIĘĆ REGIONÓW -->
-        <path class="map-region" d="M190 45 L390 35 L490 115 L430 225 L280 220 L170 145 Z"/>
-        <path class="map-region alt" d="M65 150 L170 145 L280 220 L250 350 L110 370 L45 270 Z"/>
-        <path class="map-region" d="M280 220 L430 225 L505 335 L390 430 L250 350 Z"/>
-        <path class="map-region alt" d="M430 225 L490 115 L610 185 L650 320 L505 335 Z"/>
-        <path class="map-region" d="M110 370 L250 350 L390 430 L505 335 L610 430 L500 565 L300 600 L145 510 Z"/>
+  <!-- PIĘĆ REGIONÓW -->
+  <path class="map-region" d="M190 45 L390 35 L490 115 L430 225 L280 220 L170 145 Z"/>
+  <path class="map-region alt" d="M65 150 L170 145 L280 220 L250 350 L110 370 L45 270 Z"/>
+  <path class="map-region" d="M280 220 L430 225 L505 335 L390 430 L250 350 Z"/>
+  <path class="map-region alt" d="M430 225 L490 115 L610 185 L650 320 L505 335 Z"/>
+  <path class="map-region" d="M110 370 L250 350 L390 430 L505 335 L610 430 L500 565 L300 600 L145 510 Z"/>
 
-        <text class="map-region-label" x="330" y="115">HOKUSHIN</text>
-        <text class="map-region-label" x="165" y="315">SEIHOKU</text>
-        <text class="map-region-label" x="365" y="325">CHŪŌ</text>
-        <text class="map-region-label" x="555" y="255">TŌHOKU</text>
-        <text class="map-region-label" x="350" y="515">NANSŌ</text>
+  <!-- RZEKA SHIROGAWA PRZEBIEGAJĄCA PRZEZ SHINKAWĘ -->
+  <path class="map-water"
+        d="M350 65
+           C365 125 345 180 360 235
+           C375 285 350 330 365 380
+           C380 430 355 485 375 535
+           C385 560 390 585 390 600"/>
 
-        <!-- RZEKA SHIROGAWA PRZEBIEGAJĄCA PRZEZ SHINKAWĘ -->
-        <path class="map-water"
-              d="M350 65
-                 C365 125 345 180 360 235
-                 C375 285 350 330 365 380
-                 C380 430 355 485 375 535
-                 C385 560 390 585 390 600"/>
+  <!-- NAZWA RZEKI -->
+  <text class="map-text" x="390" y="270">Rzeka Shirogawa</text>
 
-        <!-- NAZWA RZEKI UMIESZCZONA PONAD NURTEM -->
-        <text class="map-text" x="390" y="270">Rzeka Shirogawa</text>
+  <!-- JEZIORO TSUKIMI -->
+  <ellipse class="map-lake" cx="105" cy="235" rx="27" ry="13"/>
+  <text class="map-text" x="55" y="265">Jezioro Tsukimi</text>
 
-        <!-- JEZIORO TSUKIMI: POD OZNACZENIEM GÓR I TRZECH MAŁP -->
-        <ellipse class="map-lake" cx="105" cy="235" rx="27" ry="13"/>
-        <text class="map-text" x="55" y="265">Jezioro Tsukimi</text>
+  <!-- NAZWY REGIONÓW: WARSTWA NAD RZEKĄ -->
+  <text class="map-region-label" x="330" y="115">HOKUSHIN</text>
+  <text class="map-region-label" x="165" y="315">SEIHOKU</text>
+  <text class="map-region-label" x="365" y="325">CHŪŌ</text>
+  <text class="map-region-label" x="555" y="255">TŌHOKU</text>
+  <text class="map-region-label" x="350" y="515">NANSŌ</text>
 
-        <!-- GÓRSKA LOKALIZACJA TRZECH MAŁP -->
-        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do opowieści Wzrok, Słuch, Mowa" onclick="location.href='wzrok.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='wzrok.html'">
-          <circle class="map-point" cx="115" cy="205" r="7"/>
-          <text class="map-text" x="45" y="175">Góry Seihoku</text>
-          <text class="map-muted" x="45" y="188">Trzy małpy ↗</text>
-        </g>
+  <!-- GÓRSKA LOKALIZACJA TRZECH MAŁP -->
+  <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do opowieści Wzrok, Słuch, Mowa" onclick="location.href='wzrok.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='wzrok.html'">
+    <circle class="map-point" cx="115" cy="205" r="7"/>
+    <text class="map-text" x="45" y="175">Góry Seihoku</text>
+    <text class="map-muted" x="45" y="188">Trzy małpy ↗</text>
+  </g>
 
-        <!-- KUROBANE -->
-        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Gashadokuro" onclick="location.href='gashadokuro.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='gashadokuro.html'">
-          <circle class="map-point" cx="320" cy="165" r="7"/>
-          <text class="map-text" x="333" y="171">Kurobane ↗</text>
-        </g>
+  <!-- KUROBANE -->
+  <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Gashadokuro" onclick="location.href='gashadokuro.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='gashadokuro.html'">
+    <circle class="map-point" cx="320" cy="165" r="7"/>
+    <text class="map-text" x="333" y="171">Kurobane ↗</text>
+  </g>
 
-        <!-- KIRISAWA: JEDYNY LINK PROWADZI DO SZCZURA -->
-        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Szczura" onclick="location.href='szczur.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='szczur.html'">
-          <circle class="map-point" cx="185" cy="285" r="7"/>
-          <text class="map-text" x="195" y="290">Kirisawa ↗</text>
-        </g>
+  <!-- KIRISAWA -->
+  <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Szczura" onclick="location.href='szczur.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='szczur.html'">
+    <circle class="map-point" cx="185" cy="285" r="7"/>
+    <text class="map-text" x="195" y="290">Kirisawa ↗</text>
+  </g>
 
-        <!-- MIZUNASHI -->
-        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Gashadokuro" onclick="location.href='gashadokuro.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='gashadokuro.html'">
-          <circle class="map-point" cx="555" cy="290" r="7"/>
-          <text class="map-text" x="565" y="305">Mizunashi ↗</text>
-        </g>
+  <!-- MIZUNASHI -->
+  <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Gashadokuro" onclick="location.href='gashadokuro.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='gashadokuro.html'">
+    <circle class="map-point" cx="555" cy="290" r="7"/>
+    <text class="map-text" x="565" y="305">Mizunashi ↗</text>
+  </g>
 
-        <!-- SHINKAWA -->
-        <circle class="map-city" cx="365" cy="380" r="8"/>
-        <text class="map-text" x="378" y="386">Shinkawa</text>
+  <!-- SHINKAWA -->
+  <circle class="map-city" cx="365" cy="380" r="8"/>
+  <text class="map-text" x="378" y="386">Shinkawa</text>
 
-        <!-- TAKASAKI W ŚRODKOWEJ CZĘŚCI NANSŌ -->
-        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Drugiego oka" onclick="location.href='drugie-oko.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='drugie-oko.html'">
-          <circle class="map-point" cx="350" cy="475" r="7"/>
-          <text class="map-text" x="365" y="480">Takasaki ↗</text>
-        </g>
+  <!-- TAKASAKI -->
+  <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do Drugiego oka" onclick="location.href='drugie-oko.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='drugie-oko.html'">
+    <circle class="map-point" cx="350" cy="475" r="7"/>
+    <text class="map-text" x="365" y="480">Takasaki ↗</text>
+  </g>
 
-        <!-- KAPLICZKA RODZINY HINAKO: POZA LEWĄ GRANICĄ GUNMY -->
-        <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do historii Hinako" onclick="location.href='hinako.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='hinako.html'">
-          <circle class="map-point" cx="20" cy="405" r="7"/>
-          <text class="map-text" x="8" y="428">Kapliczka</text>
-          <text class="map-muted" x="8" y="441">Hinako ↗</text>
-        </g>
+  <!-- KAPLICZKA HINAKO -->
+  <g class="map-link" tabindex="0" role="link" aria-label="Przejdź do historii Hinako" onclick="location.href='hinako.html'" onkeydown="if(event.key==='Enter'||event.key===' ')location.href='hinako.html'">
+    <circle class="map-point" cx="20" cy="405" r="7"/>
+    <text class="map-text" x="8" y="428">Kapliczka</text>
+    <text class="map-muted" x="8" y="441">Hinako ↗</text>
+  </g>
 
-        <text class="map-muted" x="25" y="620">MAPA SCHEMATYCZNA</text>
-        <text class="map-muted" x="510" y="620">ARCHIWUM GUNMY</text>
-      </svg>
+  <text class="map-muted" x="25" y="620">MAPA SCHEMATYCZNA</text>
+  <text class="map-muted" x="510" y="620">ARCHIWUM GUNMY</text>
+
+</svg>
 
       <div class="map-legend">
         <div class="legend-item"><span class="dot capital"></span>Stolica prefektury</div>
