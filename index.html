@@ -1,4 +1,4 @@
-```html
+
 <!doctype html>
 <html lang="pl">
 <head>
@@ -18,6 +18,31 @@
       text-align: center;
       line-height: 1.1;
     }
+
+    .archive-promo-content {
+      padding: 45px;
+      border: 1px solid #302d29;
+      background:
+        radial-gradient(ellipse at 80% 20%, #24211c 0%, transparent 65%),
+        #0c0c0c;
+    }
+
+    .archive-promo-content p {
+      max-width: 700px;
+      margin-bottom: 20px;
+      color: #aaa59c;
+      line-height: 1.9;
+    }
+
+    .archive-promo-content .text-link {
+      margin-top: 15px;
+    }
+
+    @media(max-width:600px) {
+      .archive-promo-content {
+        padding: 25px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -26,6 +51,7 @@
     <button class="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">☰</button>
     <nav class="nav">
       <a href="#books">Powieści</a>
+      <a href="archiwum.html">Archiwum Gunmy</a>
       <a href="#about">O autorze</a>
       <a href="#updates">Aktualności</a>
       <a href="#contact">Kontakt</a>
@@ -138,6 +164,32 @@ A szczury zawsze potrafią odnaleźć drogę do domu.</p>
       <p class="future-note">KOLEJNE HISTORIE — W PRZYGOTOWANIU</p>
     </section>
 
+    <!-- ARCHIWUM GUNMY -->
+    <section class="section-wrap archive-promo" id="archive">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DOKUMENTACJA / GUNMA</p>
+          <h2>Archiwum Gunmy<span>.</span></h2>
+        </div>
+        <span class="section-index">02 / ARCHIVE</span>
+      </div>
+
+      <div class="archive-promo-content">
+        <p>
+          Miejsca, których nie ma na mapach. Zaginięcia, których nie wyjaśniono.
+          Historie, o których mieszkańcy wolą milczeć.
+        </p>
+        <p>
+          Zajrzyj do archiwum i poznaj dokumentację prefektury Gunma,
+          lokalizacje wydarzeń, legendy oraz sprawy związane z opowieściami
+          N. Tsukishiro.
+        </p>
+        <a class="text-link" href="archiwum.html">
+          OTWÓRZ ARCHIWUM GUNMY <span>↗</span>
+        </a>
+      </div>
+    </section>
+
     <section class="quote-band">
       <p>„Każdy człowiek nosi w sobie historię, której nie opowiada.”</p>
       <span>— NOTATKA AUTORSKA</span>
@@ -146,7 +198,7 @@ A szczury zawsze potrafią odnaleźć drogę do domu.</p>
     <section class="section-wrap about" id="about">
       <div class="section-heading">
         <div><p class="eyebrow">KILKA SŁÓW</p><h2>O autorze<span>.</span></h2></div>
-        <span class="section-index">02 / ABOUT</span>
+        <span class="section-index">03 / ABOUT</span>
       </div>
       <div class="about-grid">
         <div class="about-symbol">月城</div>
@@ -163,7 +215,7 @@ W swoich historiach staram się łączyć psychologiczne napięcie z tajemnicą,
     <section class="section-wrap updates" id="updates">
       <div class="section-heading">
         <div><p class="eyebrow">CO NOWEGO</p><h2>Aktualności<span>.</span></h2></div>
-        <span class="section-index">03 / JOURNAL</span>
+        <span class="section-index">04 / JOURNAL</span>
       </div>
 
       <article class="update-row">
@@ -210,7 +262,7 @@ W swoich historiach staram się łączyć psychologiczne napięcie z tajemnicą,
       
       <article class="update-row">
         <time datetime="2026-12-01">12.01 / 2026</time>
-        <div><h3>Publikacja noweli ,,Gashadokuro" </h3><p>Nowa legenda z prefektury Gunma.</p></div>
+        <div><h3>Publikacja noweli „Gashadokuro”</h3><p>Nowa legenda z prefektury Gunma.</p></div>
         <span class="update-arrow">↗</span>
       </article>
 
@@ -233,4 +285,3 @@ W swoich historiach staram się łączyć psychologiczne napięcie z tajemnicą,
   </footer>
 </body>
 </html>
-```
