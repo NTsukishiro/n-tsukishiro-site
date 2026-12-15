@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4. BRAK SPÓJNOŚCI | N. Tsukishiro</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #d6d6d6;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: #aaa;
+    z-index: 1000;
+}
+
+.chapter-header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.author {
+    color: #777;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 65px;
+}
+
+.chapter-header h1 {
+    color: #eee;
+    font-size: clamp(32px, 7vw, 58px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    margin: 0;
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    color: #666;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 7px;
+    margin-top: 30px;
+}
+
+.prologue-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 80px 25px 120px;
+}
+
+.publication-date {
+    color: #666;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.story-title {
+    color: #eee;
+    font-size: 25px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.story {
+    font-size: 19px;
+    line-height: 1.9;
+    color: #c9c9c9;
+    text-align: left;
+    font-style: italic;
+}
+
+.story p {
+    margin: 0 0 25px;
+    text-indent: 0;
+    text-align: left;
+    font-style: italic;
+}
+
+.story h2 {
+    text-align: left;
+    font-style: italic;
+    font-weight: normal;
+    margin-bottom: 30px;
+}
+
+.story .dialogue {
+    text-indent: 0;
+    margin-bottom: 12px;
+    text-align: left;
+    font-style: italic;
+}
+
+.story .section-end {
+    text-align: left;
+    text-indent: 0;
+    color: #777;
+    letter-spacing: 4px;
+    margin-top: 75px;
+    font-style: italic;
+}
+
+.story .handwritten {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #eee;
+}
+
+.reading-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 70px 0 50px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #777;
+}
+
+.reading-controls button {
+    background: none;
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 8px 13px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.reading-controls button:hover {
+    border-color: #888;
+    color: #fff;
+}
+
+.chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 25px 0;
+    margin-top: 80px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.chapter-navigation a {
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.chapter-navigation a:hover {
+    color: #fff;
+}
+
+.chapter-navigation .disabled {
+    color: #333;
+    pointer-events: none;
+}
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    color: #444;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+#back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #111;
+    border: 1px solid #333;
+    color: #aaa;
+    padding: 12px 15px;
+    cursor: pointer;
+    display: none;
+}
+
+#back-to-top:hover {
+    color: white;
+    border-color: #777;
+}
+
+@media (max-width: 600px) {
+    .prologue-page {
+        padding: 60px 22px 90px;
+    }
+
+    .story {
+        font-size: 17px;
+        line-height: 1.85;
+    }
+
+    .story-title {
+        font-size: 21px;
+    }
+
+    .chapter-navigation {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .reading-controls {
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="reading-progress"></div>
+
+<header class="chapter-header">
+    <div class="author">N. TSUKISHIRO</div>
+    <h1>4. BRAK SPÓJNOŚCI</h1>
+    <div class="subtitle">SZCZUR</div>
+</header>
+
+<main class="prologue-page">
+
+    <div class="publication-date">
+        OPUBLIKOWANO: 15.12.2026
+    </div>
+
+    <h2 class="story-title">BRAK SPÓJNOŚCI</h2>
+
+    <article class="story" id="story">
+
+<h2>Rozdział: 4 Brak spójności.</h2>
+
+<p>Ren zamarł, czuł jakby zaraz miał zemdleć ze stresu.</p>
+
+<p>Przez całą rozmowę był przekonany że rozmawiał nie tylko z detektywem Morim, ale także z detektywem Sasakim.</p>
+
+<p>Nie wiedział, w co ma wierzyć, a czego unikać.</p>
+
+<p>Powoli nabierał świadomości, że to nie świat wokół niego mąci mu w głowie. Coś stara się uprzykrzyć mu życie.</p>
+
+<p>Rzeczywistość mieszała mu się przed oczami. Starał się znaleźć przyczynę tego, co przed chwilą miało miejsce.</p>
+
+<p>Skoro pierwsza rozmowa nie miała miejsca, to co się tak naprawdę stało? Miałem omamy? Źle się poczułem? Czy może stres powoduje to wszystko? - pomyślał chłopak - Na pewno musi być jakieś racjonalne wyjaśnienie tego wszystkiego - powiedział w końcu.</p>
+
+<p>Ren nagle zaczesał włosy do tyłu. Jego oczy, dotychczas pełne niepewności, nabrały zupełnie innego wyrazu. Przez krótką chwilę wyglądał, jakby przestał szukać odpowiedzi.</p>
+
+<p>Jakby już ją znał.</p>
+
+<p>Na jego twarzy pojawił się delikatny uśmiech.</p>
+
+<p class="dialogue">– To nie ma sensu... – wyszeptał. - Czy mógłbym zobaczyć to nagranie?</p>
+
+<p class="dialogue">– Proszę pana, nie mogę udostępnić panu zapisu z monitoringu. Szczególnie że znajduje się pan obecnie w kręgu naszych podejrzeń.</p>
+
+<p>Ren przez chwilę milczał. Delikatny uśmiech nie znikał z jego twarzy.</p>
+
+<p class="dialogue">– Rozumiem. W takim razie nie będę nalegał.</p>
+
+<p>Detektyw przyjrzał mu się uważniej.</p>
+
+<p class="dialogue">– Czy coś jeszcze chciałby pan wiedzieć?</p>
+
+<p class="dialogue">– Nie. Myślę, że już wystarczająco dużo się dowiedziałem.</p>
+
+<p>Ren wstał z krzesła i skierował się w stronę wyjścia.</p>
+
+<p>Zanim jednak opuścił pomieszczenie, odwrócił głowę.</p>
+
+<p class="dialogue">– Detektywie Mori?</p>
+
+<p class="dialogue">– Tak?</p>
+
+<p class="dialogue">– Proszę uważać na to, co pan ogląda.</p>
+
+<p>Przez moment w pomieszczeniu panowała cisza.</p>
+
+<p>Chłopak spojrzał na zegarek, później na detektywa.</p>
+
+<p class="dialogue">- Mogę już iść?</p>
+
+<p class="dialogue">- W rzeczy samej, jest pan wolny.</p>
+
+<p>Ren bez zbędnych komentarzy opuścił pokój przesłuchań a następnie komisariat.</p>
+
+<p class="section-end">***</p>
+
+<p>Po przesłuchaniu Mori skierował się prosto do pomieszczenia monitoringu. Nie chciał polegać wyłącznie na własnej pamięci. Musiał zobaczyć, co dokładnie zarejestrowały kamery.</p>
+
+<p>Poprosił o ponowne odtworzenie nagrania z pokoju przesłuchań, po czym usiadł przed monitorem.</p>
+
+<p>Przez kilka minut nie odzywał się ani słowem. Uważnie obserwował każdy ruch Rena, cofając nagranie za każdym razem, gdy coś przykuwało jego uwagę.</p>
+
+<p>Przejrzał każdy zapis, od wejścia Rena, do opuszczenia przez niego komisariat.</p>
+
+<p>Zauważył coś dziwnego, przy wprowadzeniu chłopaka, nie towarzyszył mu inny wyraz twarzy niż niepokój, przy wyjściu, uśmiechał się.</p>
+
+<p>Czy to możliwe że tak szybko opanował swoje emocje? A może zrobił coś, co spowodowało mu radość?</p>
+
+<p>Mori natychmiast włączył nagranie z przesłuchania, na nagraniu nie znalazł nic oprócz jego rozmowy. Początek taśmy zdawał się być urwany, jakby uszkodzony.</p>
+
+<p>Detektyw doskonale pamiętał nagranie sprzed jego uszkodzenia. Pamiętał przebieg rozmowy, każde wypowiedziane przez Rena słowo, a przede wszystkim jego dziwne zachowanie.</p>
+
+<p>Przewinął zapis kilkukrotnie. Za każdym razem otrzymywał ten sam rezultat.</p>
+
+<p>Początek nagrania był nieczytelny.</p>
+
+<p class="dialogue">– Niemożliwe... – mruknął pod nosem.</p>
+
+<p>Oparł dłonie o biurko i przez chwilę wpatrywał się w monitor.</p>
+
+<p>Nie mógł się mylić. Wiedział, co widział.</p>
+
+<p>Jeżeli jednak nagranie nie potwierdzało jego obserwacji, pozostawało pytanie, jak miał teraz udowodnić swoje podejrzenia.</p>
+
+<p>Przewinął taśmę na koniec nagrania.</p>
+
+<p>Spojrzał ponownie na zatrzymany obraz Rena.</p>
+
+<p>Chłopak uśmiechał się.</p>
+
+<p>Moriego przeszedł nieprzyjemny dreszcz.</p>
+
+<p class="dialogue">– Kim ty właściwie jesteś...?</p>
+
+<p class="section-end">***</p>
+
+<p>Wiedział, że niełatwo będzie mu udowodnić to, co widział.</p>
+
+<p>Każda normalna osoba uznałaby go za schizofrenika lub człowieka o bujnej wyobraźni. Ta myśl nie powstrzymała go jednak przed podjęciem działania.</p>
+
+<p>Po drodze przypomniał sobie słowa chłopaka ,,Proszę uważać na to, co pan ogląda”.</p>
+
+<p>Zatrzymał się.</p>
+
+<p class="dialogue">-Czy to jego sprawka? - Powiedział.</p>
+
+<p>Mori jak najszybciej zawrócił aby spróbować dogonić Rena. Na marne.</p>
+
+<p>Zatrzymał się dopiero przy wyjściu z budynku. Rozglądał się po ulicy próbując dostrzec sylwetkę chłopaka.</p>
+
+<p>Ulica była praktycznie pusta. Nieliczni przechodnie nie zwracali uwagi na otoczenie.</p>
+
+<p>Detektyw sięgnął po telefon aby spojrzeć na godzinę.</p>
+
+<p>Od przesłuchania nie minęło sporo czasu.</p>
+
+<p class="dialogue">- Cholera... - mruknął pod nosem.</p>
+
+<p>Nie potrafił zrozumieć, dlaczego pozwolił Renowi tak po prostu opuścić komisariat. Jeszcze kilka minut wcześniej był przekonany, że ma przed sobą zwyczajnego chłopaka, którego zachowanie można przypisać stresowi.</p>
+
+<p>Teraz nie był już tego taki pewien.</p>
+
+<p>Powoli wrócił do budynku. Po drodze minął dwóch funkcjonariuszy, którzy rozmawiali przy automacie z kawą.</p>
+
+<p class="dialogue">– Detektywie Mori? Wszystko w porządku? – zapytał jeden z nich.</p>
+
+<p class="dialogue">– Tak. Czy widzieliście chłopaka, który przed chwilą opuszczał komisariat?</p>
+
+<p class="dialogue">– Tego, którego pan przesłuchiwał?</p>
+
+<p class="dialogue">– Dokładnie.</p>
+
+<p>Funkcjonariusz zastanowił się przez chwilę.</p>
+
+<p class="dialogue">– Widziałem go przy wyjściu. Wydawał się spokojny.</p>
+
+<p class="dialogue">– Rozmawiał z kimś?</p>
+
+<p class="dialogue">– Nie. Przynajmniej niczego takiego nie zauważyłem.</p>
+
+<p>Mori skinął głową i ruszył dalej.</p>
+
+<p>Nie chciał opowiadać o tym, co wydarzyło się w pokoju przesłuchań. Nie tutaj. Nie przy ludziach, którzy mogliby uznać jego słowa za niedorzeczne.</p>
+
+<p>Nie znalazł odpowiedzi, których szukał. Wręcz przeciwnie, z każdą kolejną minutą miał coraz więcej pytań.</p>
+
+<p>Nie mógł jednak pozwolić, aby własne przypuszczenia wpłynęły na przebieg śledztwa. Wszystko, co wydarzyło się podczas przesłuchania, musiało zostać odpowiednio udokumentowane.</p>
+
+<p>W gabinecie usiadł za biurkiem otwierając notes. Chciał rozpatrzyć sprawę i znaleźć jakieś wyjaśnienie.</p>
+
+<p>Na kartce zapisał imię chłopaka.</p>
+
+<p>Ren.</p>
+
+<p>Po czym kontynuował</p>
+
+<h2>RAPORT NR 047/12</h2>
+
+<p>Poufne</p>
+
+<p>Sporządzający: Detektyw Mori</p>
+
+<p>Dotyczy: Ren</p>
+
+<p>Przedmiot: Obserwacja zachowania podejrzanego podczas czynności przesłuchania.</p>
+
+<p>Status: W trakcie analizy</p>
+
+<p>Chłopak od samego początku zachowywał się dziwnie.</p>
+
+<p>Początkowo zakładałem, że jego zachowanie wynika ze stresu. Jest to zrozumiałe, szczególnie w sytuacji, w której znajduje się główny podejrzany w sprawie o tak poważnym charakterze.</p>
+
+<p>Nie sprawiał jednak wrażenia osoby winnej. Jego wypowiedzi były stosunkowo spójne, a sposób odpowiadania na zadawane pytania wskazywał na zdolność logicznego myślenia.</p>
+
+<p>Nie można również pominąć jego inteligencji. Ren wykazuje się ponadprzeciętną zdolnością obserwacji, a niektóre jego odpowiedzi sprawiają wrażenie dokładnie przemyślanych. Wydaje się również świadomy tego, jakie informacje powinien ujawniać, a które lepiej zachować dla siebie.</p>
+
+<p>Niepokój wzbudziło we mnie jednak jego zachowanie podczas pierwszych minut pobytu w pokoju przesłuchań.</p>
+
+<p>Po wejściu do pomieszczenia zauważyłem, że chłopak przeglądał akta sprawy pozostawione na biurku. Nie powinien mieć do nich dostępu bez nadzoru. Początkowo nie przywiązywałem do tego większej wagi. Wkrótce jednak zauważyłem zmianę w jego zachowaniu.</p>
+
+<p>Zatrzymał wzrok na jednym z dokumentów. Przez krótką chwilę sprawiał wrażenie zakłopotanego. Nie potrafię jednoznacznie określić, co dokładnie zwróciło jego uwagę. Nie wykluczam jednak, że rozpoznał jedną z informacji zawartych w aktach.</p>
+
+<p>Po chwili odsunął dokument i zachowywał się tak, jakby nic się nie wydarzyło.</p>
+
+<p>Postanowiłem nie przerywać przesłuchania i obserwować jego dalsze reakcje.</p>
+
+<p>W trakcie rozmowy zauważyłem kilka niepokojących zmian. Chłopak kilkukrotnie zmieniał ton wypowiedzi, a jego mimika nie zawsze odpowiadała temu, o czym aktualnie rozmawialiśmy.</p>
+
+<p>Najbardziej zastanawiający był moment, w którym zaprzeczył znajomości pewnych okoliczności, mimo że wcześniej sam wykazywał zainteresowanie związanymi z nimi dokumentami.</p>
+
+<p>Nie jestem w stanie stwierdzić, czy było to celowe działanie, czy wynik chwilowej dezorientacji.</p>
+
+<p>W pewnym momencie jego zachowanie uległo jednak wyraźnej zmianie.</p>
+
+<p>Dotychczas sprawiał wrażenie osoby zaniepokojonej. Nagle przestał zadawać pytania i zaczął odpowiadać z niezwykłym spokojem. Na jego twarzy pojawił się delikatny uśmiech.</p>
+
+<p>Nie potrafiłem znaleźć racjonalnego wyjaśnienia tej zmiany.</p>
+
+<p>Zwróciłem również uwagę na jego ostatnie słowa skierowane do mnie:</p>
+
+<p>„Proszę uważać na to, co pan ogląda”.</p>
+
+<p>Wypowiedź ta wydawała się nie mieć związku z przebiegiem przesłuchania. Nie wykluczam jednak, że była próbą wywarcia na mnie presji lub zasugerowania, że chłopak posiada informacje dotyczące prowadzonego postępowania.</p>
+
+<h2>ANALIZA NAGRANIA</h2>
+
+<p>Po zakończeniu przesłuchania postanowiłem ponownie przeanalizować zapis monitoringu.</p>
+
+<p>Na nagraniu nie znalazłem żadnych śladów obecności drugiej osoby w pomieszczeniu. Ren przez cały czas znajdował się sam naprzeciwko mnie.</p>
+
+<p>Co więcej, początkowa część zapisu okazała się nieczytelna.</p>
+
+<p>Nie mogłem więc ponownie przeanalizować wszystkich zachowań chłopaka.</p>
+
+<p>Pamiętam jednak, że prowadził rozmowę, która nie była skierowana do mnie. Niektóre jego reakcje wskazywały, że oczekiwał odpowiedzi, a następnie rzeczywiście na nie reagował.</p>
+
+<p>Nie wiem, czy była to próba zwrócenia na siebie uwagi, czy coś, czego nie potrafię jeszcze wyjaśnić.</p>
+
+<h2>WNIOSKI</h2>
+
+<p>Nie posiadam wystarczających informacji, aby określić, co dokładnie wydarzyło się podczas przesłuchania.</p>
+
+<p>Nie zamierzam jednak ignorować zaobserwowanych zachowań.</p>
+
+<p>Zalecam ponowne przeanalizowanie wcześniejszej dokumentacji dotyczącej Rena, ze szczególnym uwzględnieniem jego dzieciństwa oraz relacji z opiekunem prawnym.</p>
+
+<p>Mam również zamiar ponownie przesłuchać chłopaka, gdy tylko pojawią się ku temu odpowiednie podstawy.</p>
+
+<p>Jedno jest pewne.</p>
+
+<p>Ren nie zachowywał się tak, jak powinien zachowywać się człowiek podczas zwyczajnego przesłuchania.</p>
+
+<p>Nie wiem, z kim rozmawiał.</p>
+
+<p>Wiem jedynie, że nie rozmawiał ze mną.</p>
+
+<p class="section-end">***</p>
+
+<p class="dialogue">- Bzdura. - Mori odłożył dokument na bok.- I tak nikt w to nie uwierzy.</p>
+
+<p>Jedyną rzecz którą mógł udowodnić, to zmiana zachowania Rena.</p>
+
+<p class="handwritten">KOGO?</p>
+
+<p>Nie zmieniłoby to jednak zbyt wiele.</p>
+
+<p>Wiedział że potrzebuje konkretnych dowodów, inaczej sam by się tylko pogrążył.</p>
+
+<p>Mori postanowił zajrzeć do archiwum w celu sprawdzenia przeszłości podejrzanego.</p>
+
+<p>Jednak na marne. Im więcej dowiadywał się o jego przeszłości, tym mniej naprawdę wiedział o jego teraźniejszości.</p>
+
+<p>Przeglądając dokument, trafił na stronę z krewnymi Rena. Było tam imię jego rodziców, które zostało skreślone i zamienione na Masato Amamiya</p>
+
+<p class="handwritten">TO JEGO WINA</p>
+
+<p>Gdy detektyw trafił na to imię, zatrzymał się.</p>
+
+<p class="dialogue">- Masato tak? - Zmarszczył lekko brwi drapiąc się po głowie - Kim ty w ogóle jesteś?</p>
+
+<p>Mori jedyne co wiedział o Masato, było dla niego podejrzane. Nie słyszał nigdy o policjancie o takim imieniu, a już szczególnie nazwisku.</p>
+
+<p>Poszukał kolejnych akt.</p>
+
+<p><s>Masato Amamiya</s> <span class="handwritten">TO NIE JEST JEGO PRAWDZIWE IMIĘ.</span></p>
+
+<p>Lat 24</p>
+
+<p>Urodzony w Kirisawie</p>
+
+<p>Rok służby: 2008-2011r.</p>
+
+<p>Mężczyzna przesunął palcem po kolejnych linijkach dokumentu.</p>
+
+<p>Zatrzymał się przy informacji dotyczącej poprzedniego zatrudnienia mężczyzny.</p>
+
+<p>Poprzednie miejsce pracy: Policja prefekturalna Gunma.</p>
+
+<p>Detektyw zmarszczył brwi.</p>
+
+<p>Przewrócił stronę, szukając dalszych informacji.</p>
+
+<p>Status zatrudnienia: rozwiązanie stosunku służbowego.</p>
+
+<p>Mori przeczytał krótką adnotację znajdującą się poniżej.</p>
+
+<p>Naruszenie obowiązków służbowych. Nieuprawnione działania w toku prowadzonego postępowania.</p>
+
+<p class="dialogue">– Policjant... – mruknął.</p>
+
+<p>Przez chwilę przyglądał się dokumentowi.</p>
+
+<p>Dlaczego wcześniej nikt nie zwrócił na to uwagi?</p>
+
+<p>Odłożył kartkę i ponownie spojrzał na nazwisko mężczyzny.</p>
+
+<p>Masato.</p>
+
+<p class="section-end">***</p>
+
+<p>Ren zatrzymał się przed wejściem do swojego domu.</p>
+
+<p>Przez chwilę stał nieruchomo, przyglądając się drzwiom. Nie potrafił przypomnieć sobie, kiedy dokładnie znalazł się w tej części miasta.</p>
+
+<p>Sięgnął do kieszeni i wyjął telefon.</p>
+
+<p>Godzina wskazywała późne popołudnie.</p>
+
+<p class="dialogue">– Dziwne...</p>
+
+<p>Próbował odtworzyć w pamięci drogę powrotną. Pamiętał komisariat, rozmowę z Morim, a później...</p>
+
+<p>Nic.</p>
+
+<p>Miał wrażenie, jakby ktoś wyciął z jego wspomnień kilka minut, pozostawiając jedynie niepasujące do siebie fragmenty.</p>
+
+<p>Otworzył drzwi i wszedł do środka.</p>
+
+<p>W domu panowała cisza. Zdjął buty, odwiesił kurtkę i skierował się do swojego pokoju.</p>
+
+<p>Po drodze zatrzymał się przed lustrem.</p>
+
+<p>Jego włosy nadal były zaczesane do tyłu.</p>
+
+<p>Przez chwilę przyglądał się własnemu odbiciu, próbując przypomnieć sobie, dlaczego właściwie zmienił fryzurę.</p>
+
+<p>Nie potrafił.</p>
+
+<p>Przesunął dłonią po włosach i odwrócił wzrok.</p>
+
+<p class="dialogue">– Muszę odpocząć...</p>
+
+<p>Wszedł do pokoju, położył telefon na biurku i usiadł na łóżku.</p>
+
+<p>Przez kilka minut próbował uporządkować myśli. Im bardziej starał się przypomnieć sobie przebieg ostatnich wydarzeń, tym większy niepokój odczuwał.</p>
+
+<p>W końcu położył się i zamknął oczy.</p>
+
+<p>Nie zauważył nawet, kiedy zasnął.</p>
+
+<p class="handwritten">NAPRAWDĘ MYŚLISZ ŻE BYŁEŚ TAM SAM?</p>
+
+<p class="handwritten" style="text-align: center; margin-top: 35px;">PRZYJRZYJ SIĘ UWAŻNIEJ</p>
+
+</article>
+
+    <div class="reading-controls">
+        <span>USTAWIENIA TEKSTU</span>
+        <button onclick="changeFont(-1)">A−</button>
+        <button onclick="changeFont(1)">A+</button>
+        <button onclick="changeSpacing(-0.1)">↕−</button>
+        <button onclick="changeSpacing(0.1)">↕+</button>
+    </div>
+
+    <nav class="chapter-navigation">
+        <a href="rozdzial3.html">← POPRZEDNI ROZDZIAŁ</a>
+        <a href="szczur.html">SPIS TREŚCI</a>
+        <span class="disabled">NASTĘPNY ROZDZIAŁ →</span>
+    </nav>
+
+</main>
+
+<footer>
+    N. TSUKISHIRO · SZCZUR
+</footer>
+
+<button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    ↑
+</button>
+
+<script>
+const progress = document.getElementById("reading-progress");
+const backToTop = document.getElementById("back-to-top");
+
+window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const percentage = height > 0 ? (scrollTop / height) * 100 : 0;
+
+    progress.style.width = percentage + "%";
+    backToTop.style.display = scrollTop > 400 ? "block" : "none";
+});
+
+let fontSize = 19;
+let lineHeight = 1.9;
+
+function changeFont(amount) {
+    fontSize += amount;
+
+    if (fontSize < 15) fontSize = 15;
+    if (fontSize > 25) fontSize = 25;
+
+    document.querySelector(".story").style.fontSize = fontSize + "px";
+}
+
+function changeSpacing(amount) {
+    lineHeight += amount;
+
+    if (lineHeight < 1.4) lineHeight = 1.4;
+    if (lineHeight > 2.4) lineHeight = 2.4;
+
+    document.querySelector(".story").style.lineHeight = lineHeight;
+}
+</script>
+
+</body>
+</html>
