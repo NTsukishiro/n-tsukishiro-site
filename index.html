@@ -71,7 +71,7 @@
     body.holiday-home main,
     body.holiday-home .site-footer {
       position: relative;
-      z-index: 1;
+      z-index: 16;
     }
 
     body.holiday-home .site-header {
@@ -87,19 +87,13 @@
       border-bottom: 1px solid #263544;
     }
 
-    body.holiday-home .hero-mark {
-      color: #a9bacb;
-    }
+    body.holiday-home .hero-mark { color: #a9bacb; }
 
     body.holiday-home .hero h1 span,
-    body.holiday-home .section-heading h2 span {
-      color: #b7c8d8;
-    }
+    body.holiday-home .section-heading h2 span { color: #b7c8d8; }
 
     body.holiday-home .eyebrow,
-    body.holiday-home .section-index {
-      color: #9cabb9;
-    }
+    body.holiday-home .section-index { color: #9cabb9; }
 
     body.holiday-home .book-art {
       background:
@@ -108,13 +102,9 @@
       border: 1px solid #344456;
     }
 
-    body.holiday-home .book-art-grain {
-      opacity: .22;
-    }
+    body.holiday-home .book-art-grain { opacity: .22; }
 
-    body.holiday-home .book-kicker {
-      color: #c2ced9;
-    }
+    body.holiday-home .book-kicker { color: #c2ced9; }
 
     body.holiday-home .book-info,
     body.holiday-home .archive-promo-content {
@@ -122,13 +112,8 @@
       border-color: #2b3948;
     }
 
-    body.holiday-home .text-link {
-      color: #c4d2df;
-    }
-
-    body.holiday-home .status {
-      color: #b8c8d6;
-    }
+    body.holiday-home .text-link { color: #c4d2df; }
+    body.holiday-home .status { color: #b8c8d6; }
 
     body.holiday-home .quote-band {
       background: linear-gradient(90deg, #0b1420, #172536, #0b1420);
@@ -140,9 +125,7 @@
       background: radial-gradient(ellipse at 50% 0%, rgba(46, 67, 91, .32), transparent 65%);
     }
 
-    body.holiday-home .site-footer {
-      border-top: 1px solid #293747;
-    }
+    body.holiday-home .site-footer { border-top: 1px solid #293747; }
 
     /* Osobna karta świątecznej noweli */
     .book-card.tomoshibi-card .book-art {
@@ -153,17 +136,10 @@
     }
 
     .book-card.tomoshibi-card .book-kicker,
-    .book-card.tomoshibi-card .status {
-      color: #d4c39d;
-    }
+    .book-card.tomoshibi-card .status { color: #d4c39d; }
 
-    .book-card.tomoshibi-card .book-title {
-      color: #eee8d9;
-    }
-
-    .book-card.tomoshibi-card .text-link {
-      color: #d8c99f;
-    }
+    .book-card.tomoshibi-card .book-title { color: #eee8d9; }
+    .book-card.tomoshibi-card .text-link { color: #d8c99f; }
 
     .holiday-label {
       display: inline-block;
@@ -172,10 +148,127 @@
       font-size: .68rem;
       letter-spacing: .2em;
     }
+
+    /* ŚWIĄTECZNE LAMPKI */
+    .christmas-lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      border-top: 2px solid #252b32;
+    }
+
+    .christmas-lights span {
+      position: relative;
+      width: 11px;
+      height: 17px;
+      margin-top: 9px;
+      border-radius: 50% 50% 45% 45%;
+      background: #e6c77a;
+      box-shadow: 0 0 8px currentColor, 0 0 18px currentColor;
+      animation: light-glow 2s infinite alternate;
+    }
+
+    .christmas-lights span:nth-child(4n+1) {
+      color: #e8c879;
+      background: #e8c879;
+      animation-delay: .2s;
+    }
+
+    .christmas-lights span:nth-child(4n+2) {
+      color: #a9c9e8;
+      background: #a9c9e8;
+      animation-delay: .8s;
+    }
+
+    .christmas-lights span:nth-child(4n+3) {
+      color: #c9a9b9;
+      background: #c9a9b9;
+      animation-delay: 1.2s;
+    }
+
+    .christmas-lights span:nth-child(4n) {
+      color: #d7dce5;
+      background: #d7dce5;
+      animation-delay: .5s;
+    }
+
+    @keyframes light-glow {
+      from { opacity: .45; filter: brightness(.7); }
+      to { opacity: 1; filter: brightness(1.5); }
+    }
+
+    /* TRZY WARSTWY PADAJĄCEGO ŚNIEGU */
+    .snow-layer {
+      position: fixed;
+      inset: -100px 0 0;
+      pointer-events: none;
+      z-index: 15;
+      background-repeat: repeat;
+    }
+
+    .snow-one {
+      opacity: .65;
+      background-image:
+        radial-gradient(3px 3px at 40px 60px, white 99%, transparent),
+        radial-gradient(2px 2px at 120px 150px, white 99%, transparent),
+        radial-gradient(3px 3px at 220px 90px, white 99%, transparent),
+        radial-gradient(2px 2px at 300px 200px, white 99%, transparent);
+      background-size: 350px 300px;
+      animation: snow-fall 10s linear infinite;
+    }
+
+    .snow-two {
+      opacity: .4;
+      background-image:
+        radial-gradient(2px 2px at 70px 100px, white 99%, transparent),
+        radial-gradient(2px 2px at 190px 40px, white 99%, transparent),
+        radial-gradient(3px 3px at 280px 180px, white 99%, transparent);
+      background-size: 400px 350px;
+      animation: snow-fall 17s linear infinite;
+    }
+
+    .snow-three {
+      opacity: .25;
+      background-image:
+        radial-gradient(4px 4px at 100px 120px, white 99%, transparent),
+        radial-gradient(3px 3px at 250px 250px, white 99%, transparent);
+      background-size: 500px 400px;
+      animation: snow-fall 25s linear infinite;
+    }
+
+    @keyframes snow-fall {
+      from { background-position: 0 -100px; }
+      to { background-position: 100px 100vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer, .christmas-lights span {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
 <body class="holiday-home">
+
+  <div class="christmas-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="snow-layer snow-one" aria-hidden="true"></div>
+  <div class="snow-layer snow-two" aria-hidden="true"></div>
+  <div class="snow-layer snow-three" aria-hidden="true"></div>
+
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="N. Tsukishiro, strona główna">N. TSUKISHIRO<span>AUTHOR</span></a>
     <button class="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">☰</button>
@@ -189,6 +282,7 @@
   </header>
 
   <main id="top">
+
     <section class="hero">
       <div class="hero-mark" aria-hidden="true">月</div>
       <p class="eyebrow">OFICJALNA STRONA AUTORA</p>
@@ -352,6 +446,7 @@ A szczury zawsze potrafią odnaleźć drogę do domu.</p>
         </div>
         <span class="section-index">03 / ABOUT</span>
       </div>
+
       <div class="about-grid">
         <div class="about-symbol">月城</div>
         <div>
@@ -437,6 +532,7 @@ W swoich historiach staram się łączyć psychologiczne napięcie z tajemnicą,
       <a class="text-link" href="mailto:ntsukishiroo@gmail.com">NAPISZ WIADOMOŚĆ <span>↗</span></a>
       <p class="placeholder-note">ntsukishiroo@gmail.com</p>
     </section>
+
   </main>
 
   <footer class="site-footer">
@@ -444,5 +540,6 @@ W swoich historiach staram się łączyć psychologiczne napięcie z tajemnicą,
     <span>© <span id="year">2026</span> N. TSUKISHIRO</span>
     <a href="#top" class="back-top">WRÓĆ NA GÓRĘ ↑</a>
   </footer>
+
 </body>
 </html>
