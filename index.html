@@ -142,6 +142,15 @@
     .book-card.tomoshibi-card .status { color: #d4c39d; }
 
     .book-card.tomoshibi-card .book-title { color: #eee8d9; }
+
+    /* Mniejszy tytuł TOMOSHIBI */
+    .book-card.tomoshibi-card .book-title {
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      letter-spacing: .04em;
+      white-space: nowrap;
+      text-align: center;
+    }
+
     .book-card.tomoshibi-card .text-link { color: #d8c99f; }
 
     .holiday-label {
@@ -210,14 +219,13 @@
     /* ANIMOWANY ŚNIEG */
     .snow-layer {
       position: fixed;
-      top: -100vh;
-      left: 0;
+      inset: 0;
       width: 100%;
-      height: 200vh;
+      height: 100vh;
       pointer-events: none;
       z-index: 1;
       background-repeat: repeat;
-      will-change: transform;
+      will-change: background-position;
     }
 
     /* Drobny, szybciej opadający śnieg */
@@ -242,7 +250,7 @@
         radial-gradient(3px 3px at 280px 180px, white 99%, transparent),
         radial-gradient(2px 2px at 350px 270px, white 99%, transparent);
       background-size: 400px 350px;
-      animation: snow-fall-two 19s linear infinite;
+      animation: snow-fall-two 17s linear infinite;
     }
 
     /* Większe, wolniejsze płatki na pierwszym planie */
@@ -253,40 +261,34 @@
         radial-gradient(3px 3px at 250px 250px, white 99%, transparent),
         radial-gradient(4px 4px at 400px 80px, white 99%, transparent);
       background-size: 500px 400px;
-      animation: snow-fall-three 27s linear infinite;
+      animation: snow-fall-three 23s linear infinite;
     }
 
+    /* Płynny, zapętlony ruch śniegu */
     @keyframes snow-fall-one {
       from {
-        transform: translate3d(0, 0, 0);
+        background-position: 0 0;
       }
       to {
-        transform: translate3d(35px, 100vh, 0);
+        background-position: 350px 300px;
       }
     }
 
     @keyframes snow-fall-two {
       from {
-        transform: translate3d(0, 0, 0);
+        background-position: 0 0;
       }
       to {
-        transform: translate3d(-45px, 100vh, 0);
+        background-position: 400px 350px;
       }
     }
 
     @keyframes snow-fall-three {
       from {
-        transform: translate3d(0, 0, 0);
+        background-position: 0 0;
       }
       to {
-        transform: translate3d(25px, 100vh, 0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .snow-layer,
-      .christmas-lights span {
-        animation: none;
+        background-position: 500px 400px;
       }
     }
   </style>
