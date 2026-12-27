@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -155,7 +156,7 @@ body {
 
 #hidden-message-trigger {
     position: fixed;
-    right: 27px;
+    right: 80px;
     bottom: 28px;
     z-index: 900;
     opacity: 0;
@@ -386,7 +387,7 @@ footer {
     }
 
     #hidden-message-trigger {
-        right: 15px;
+        right: 65px;
         bottom: 15px;
     }
 
@@ -845,7 +846,7 @@ function changeSpacing(amount) {
     document.querySelector(".story").style.lineHeight = lineHeight;
 }
 
-/* POJAWIENIE SIĘ UKRYTEJ WIADOMOŚCI */
+/* UKRYTA WIADOMOŚĆ SZCZURA */
 
 const hiddenTrigger = document.getElementById("hidden-message-trigger");
 const hiddenButton = document.getElementById("hidden-message-button");
@@ -860,23 +861,22 @@ let typingInterval = null;
 let messageStarted = false;
 let noteIsOpen = false;
 
-/* Element pojawia się dopiero przy końcu rozdziału */
+/* Pojawianie się kropek przy końcu rozdziału */
 
-const endOfStory = document.querySelector(".story .handwritten:last-child");
+function checkStoryEnd() {
+    const story = document.getElementById("story");
+    const storyBottom = story.getBoundingClientRect().bottom;
 
-const messageObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            hiddenTrigger.classList.add("visible");
-        }
-    });
-}, {
-    threshold: 0.8
-});
-
-if (endOfStory) {
-    messageObserver.observe(endOfStory);
+    if (storyBottom <= window.innerHeight + 80) {
+        hiddenTrigger.classList.add("visible");
+    }
 }
+
+window.addEventListener("scroll", checkStoryEnd);
+window.addEventListener("resize", checkStoryEnd);
+window.addEventListener("load", checkStoryEnd);
+
+checkStoryEnd();
 
 /* Otwieranie karteczki */
 
@@ -885,12 +885,11 @@ hiddenButton.addEventListener("click", () => {
 
     noteIsOpen = true;
 
-    hiddenButton.style.opacity = "0";
-    hiddenButton.style.pointerEvents = "none";
-
     hiddenNote.classList.add("open");
     hiddenNote.setAttribute("aria-hidden", "false");
     hiddenButton.setAttribute("aria-expanded", "true");
+    hiddenButton.style.opacity = "0";
+    hiddenButton.style.pointerEvents = "none";
 
     if (!messageStarted) {
         messageStarted = true;
@@ -928,21 +927,6 @@ closeNoteButton.addEventListener("click", () => {
     hiddenButton.setAttribute("aria-expanded", "false");
 
     noteIsOpen = false;
-});
-
-/* Ponowne otwarcie po zamknięciu */
-
-hiddenButton.addEventListener("click", () => {
-    if (messageStarted && !noteIsOpen) {
-        hiddenNote.classList.add("open");
-        hiddenNote.setAttribute("aria-hidden", "false");
-        hiddenButton.setAttribute("aria-expanded", "true");
-
-        hiddenButton.style.opacity = "0";
-        hiddenButton.style.pointerEvents = "none";
-
-        noteIsOpen = true;
-    }
 });
 </script>
 
