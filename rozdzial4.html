@@ -145,17 +145,18 @@ body {
 /* UKRYTA WIADOMOŚĆ SZCZURA */
 
 #hidden-message-trigger {
-    position: fixed;
-    right: 80px;
-    bottom: 28px;
-    z-index: 900;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 25px auto 0;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(10px);
+    transform: translateY(8px);
     transition:
-        opacity 2.5s ease,
-        transform 2.5s ease,
-        visibility 2.5s;
+        opacity 2s ease,
+        transform 2s ease,
+        visibility 2s;
 }
 
 #hidden-message-trigger.visible {
@@ -169,10 +170,10 @@ body {
     border: none;
     color: #555;
     font-family: 'Caveat', cursive;
-    font-size: 21px;
+    font-size: 25px;
     cursor: pointer;
-    padding: 8px 12px;
-    opacity: 0.65;
+    padding: 5px 15px;
+    opacity: 0.7;
     transition: opacity 0.4s, color 0.4s;
 }
 
@@ -181,53 +182,101 @@ body {
     opacity: 1;
 }
 
+/* POGNIECIONA KARTECZKA */
+
 #hidden-note {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    left: 50%;
+    bottom: 35px;
     width: min(340px, calc(100vw - 40px));
     min-height: 190px;
-    padding: 28px 25px 25px;
-    background: #d8d5ca;
+    padding: 30px 25px;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(80,75,65,.13), transparent 35%),
+        radial-gradient(ellipse at 85% 75%, rgba(80,75,65,.16), transparent 40%),
+        repeating-linear-gradient(135deg, transparent 0 17px, rgba(80,75,65,.035) 18px 19px),
+        #d8d5ca;
     color: #171717;
-    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.65);
-    transform-origin: bottom right;
-    transform: perspective(800px) rotateX(-85deg) scale(0.7);
+    box-shadow: 0 8px 35px rgba(0,0,0,.65);
+
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(9deg) scale(.08);
+
+    clip-path: polygon(
+        8% 12%, 25% 3%, 43% 10%, 60% 2%, 91% 13%,
+        96% 35%, 88% 51%, 98% 75%, 79% 96%,
+        54% 89%, 31% 100%, 8% 85%, 13% 61%, 2% 38%
+    );
+
     opacity: 0;
     visibility: hidden;
-    transition:
-        transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
-        opacity 0.7s ease,
-        visibility 0.9s;
     pointer-events: none;
+
+    transition:
+        transform 1.2s cubic-bezier(.2,.8,.2,1),
+        clip-path 1.2s ease,
+        opacity .8s ease,
+        visibility 1.2s;
 }
 
 #hidden-note.open {
-    transform: perspective(800px) rotateX(0deg) scale(1);
+    transform: translateX(-50%) rotate(0) scale(1);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
 }
 
-#hidden-note::before {
+#hidden-note::before,
+#hidden-note::after {
     content: "";
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 0;
-    height: 0;
-    border-style: solid;
-    border-width: 0 38px 38px 0;
-    border-color: transparent #aaa69b transparent transparent;
+    inset: 0;
+    pointer-events: none;
+}
+
+#hidden-note::before {
+    background:
+        linear-gradient(35deg, transparent 48%, rgba(70,65,55,.12) 49%, transparent 51%),
+        linear-gradient(145deg, transparent 47%, rgba(70,65,55,.10) 48%, transparent 50%),
+        linear-gradient(90deg, transparent 49%, rgba(70,65,55,.08) 50%, transparent 51%);
+    opacity: .7;
+    transition: opacity 1s;
+}
+
+#hidden-note.open::before {
+    opacity: .15;
+}
+
+#hidden-note::after {
+    box-shadow: inset 0 0 25px rgba(50,45,35,.13);
 }
 
 #hidden-note-text {
+    position: relative;
+    z-index: 1;
     font-family: 'Caveat', cursive;
     font-size: 25px;
     line-height: 1.35;
     font-weight: 600;
     min-height: 115px;
     white-space: pre-wrap;
+}
+
+#hidden-note-signature {
+    position: relative;
+    z-index: 1;
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+    font-weight: 600;
+    text-align: right;
+    margin-top: 25px;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+#hidden-note-signature.visible {
+    opacity: 1;
 }
 
 #hidden-note-text::after {
@@ -238,7 +287,7 @@ body {
     background: #333;
     margin-left: 3px;
     vertical-align: middle;
-    animation: blink 0.8s infinite;
+    animation: blink .8s infinite;
 }
 
 #hidden-note-text.finished::after {
@@ -246,12 +295,13 @@ body {
 }
 
 @keyframes blink {
-    0%, 45% { opacity: 1; }
-    46%, 100% { opacity: 0; }
+    0%,45% { opacity: 1; }
+    46%,100% { opacity: 0; }
 }
 
 #hidden-note-close {
     position: absolute;
+    z-index: 2;
     top: 8px;
     left: 10px;
     background: none;
@@ -262,7 +312,9 @@ body {
     padding: 3px 7px;
 }
 
-#hidden-note-close:hover { color: #000; }
+#hidden-note-close:hover {
+    color: #000;
+}
 
 .reading-controls {
     display: flex;
@@ -360,16 +412,13 @@ footer {
 
     .reading-controls { gap: 10px; }
 
-    #hidden-message-trigger {
-        right: 65px;
-        bottom: 15px;
-    }
-
     #hidden-note {
         width: min(310px, calc(100vw - 30px));
     }
 
-    #hidden-note-text { font-size: 23px; }
+    #hidden-note-text {
+        font-size: 23px;
+    }
 }
 </style>
 </head>
@@ -738,6 +787,30 @@ footer {
 
 <p class="handwritten" style="text-align: center; margin-top: 35px;">PRZYJRZYJ SIĘ UWAŻNIEJ</p>
 
+<!-- UKRYTA WIADOMOŚĆ SZCZURA -->
+
+<div id="hidden-message-trigger">
+
+    <button id="hidden-message-button" aria-expanded="false">
+        ...
+    </button>
+
+    <div id="hidden-note" aria-hidden="true">
+
+        <button id="hidden-note-close" aria-label="Zamknij wiadomość">
+            ×
+        </button>
+
+        <div id="hidden-note-text"></div>
+
+        <div id="hidden-note-signature">
+            Szczur.
+        </div>
+
+    </div>
+
+</div>
+
 </article>
 
     <div class="reading-controls">
@@ -759,21 +832,6 @@ footer {
 <footer>
     N. TSUKISHIRO · SZCZUR
 </footer>
-
-<!-- UKRYTA KARTECZKA -->
-
-<div id="hidden-message-trigger">
-    <button id="hidden-message-button" aria-expanded="false">
-        ...
-    </button>
-
-    <div id="hidden-note" aria-hidden="true">
-        <button id="hidden-note-close" aria-label="Zamknij wiadomość">
-            ×
-        </button>
-        <div id="hidden-note-text"></div>
-    </div>
-</div>
 
 <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
     ↑
@@ -823,22 +881,25 @@ const hiddenTrigger = document.getElementById("hidden-message-trigger");
 const hiddenButton = document.getElementById("hidden-message-button");
 const hiddenNote = document.getElementById("hidden-note");
 const hiddenNoteText = document.getElementById("hidden-note-text");
+const hiddenNoteSignature = document.getElementById("hidden-note-signature");
 const closeNoteButton = document.getElementById("hidden-note-close");
 
 const secretMessage =
-    "Jeżeli dotarłeś aż tutaj, to znaczy że uwierzyłeś. To co zapadło w twojej pamięci, nie było do końca prawdziwe. Szczur.";
+    "Jeżeli dotarłeś aż tutaj, to znaczy że uwierzyłeś. To co zapadło w twojej pamięci, nie było do końca prawdziwe.";
 
 let typingInterval = null;
 let messageStarted = false;
 let noteIsOpen = false;
 
-/* Pojawianie się kropek przy końcu rozdziału */
+/* Kropki pojawiają się, gdy czytelnik dotrze do końca rozdziału */
 
 function checkStoryEnd() {
-    const story = document.getElementById("story");
-    const storyBottom = story.getBoundingClientRect().bottom;
+    const triggerPosition = hiddenTrigger.getBoundingClientRect();
 
-    if (storyBottom <= window.innerHeight + 80) {
+    if (
+        triggerPosition.top < window.innerHeight &&
+        triggerPosition.bottom > 0
+    ) {
         hiddenTrigger.classList.add("visible");
     }
 }
@@ -858,6 +919,7 @@ hiddenButton.addEventListener("click", () => {
 
     hiddenNote.classList.add("open");
     hiddenNote.setAttribute("aria-hidden", "false");
+
     hiddenButton.setAttribute("aria-expanded", "true");
     hiddenButton.style.opacity = "0";
     hiddenButton.style.pointerEvents = "none";
@@ -865,13 +927,11 @@ hiddenButton.addEventListener("click", () => {
     if (!messageStarted) {
         messageStarted = true;
 
-        setTimeout(() => {
-            startTyping();
-        }, 950);
+        setTimeout(startTyping, 1200);
     }
 });
 
-/* Efekt pisania wiadomości */
+/* Pisanie wiadomości */
 
 function startTyping() {
     let index = 0;
@@ -882,7 +942,12 @@ function startTyping() {
             index++;
         } else {
             clearInterval(typingInterval);
+
             hiddenNoteText.classList.add("finished");
+
+            setTimeout(() => {
+                hiddenNoteSignature.classList.add("visible");
+            }, 900);
         }
     }, 55);
 }
@@ -893,7 +958,7 @@ closeNoteButton.addEventListener("click", () => {
     hiddenNote.classList.remove("open");
     hiddenNote.setAttribute("aria-hidden", "true");
 
-    hiddenButton.style.opacity = "0.65";
+    hiddenButton.style.opacity = "0.7";
     hiddenButton.style.pointerEvents = "auto";
     hiddenButton.setAttribute("aria-expanded", "false");
 
