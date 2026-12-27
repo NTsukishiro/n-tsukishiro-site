@@ -256,6 +256,119 @@ footer {
     }
 }
 </style>
+    /* UKRYTA KARTECZKA */
+.hidden-note-trigger {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #171717;
+    background: #090909;
+    color: #242424;
+    cursor: pointer;
+    z-index: 100;
+    opacity: .65;
+    transition: all .4s ease;
+}
+
+.hidden-note-trigger:hover {
+    background: #111;
+    border-color: #292929;
+    color: #555;
+    opacity: 1;
+}
+
+.note-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .82);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s ease, visibility .6s;
+    padding: 20px;
+}
+
+.note-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.paper {
+    width: min(390px, 90vw);
+    min-height: 230px;
+    padding: 38px 30px;
+    background: #e8dfc9;
+    color: #29251f;
+    box-shadow: 0 15px 60px rgba(0,0,0,.6);
+    transform: perspective(900px) rotateX(-85deg) translateY(35px);
+    transform-origin: top center;
+    opacity: 0;
+    transition: transform 1s cubic-bezier(.2,.7,.2,1),
+                opacity .7s ease;
+    position: relative;
+}
+
+.note-overlay.open .paper {
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+    opacity: 1;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(80, 65, 45, .2);
+}
+
+.paper-text {
+    font-family: 'Caveat', cursive;
+    font-size: 25px;
+    line-height: 1.5;
+    min-height: 150px;
+    white-space: pre-line;
+}
+
+.paper-signature {
+    display: block;
+    margin-top: 20px;
+    font-size: 34px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.paper-signature.visible {
+    opacity: 1;
+}
+
+.note-close {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    border: none;
+    background: transparent;
+    color: #625b4f;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .paper {
+        padding: 35px 24px;
+    }
+
+    .paper-text {
+        font-size: 23px;
+    }
+}
 </head>
 
 <body>
