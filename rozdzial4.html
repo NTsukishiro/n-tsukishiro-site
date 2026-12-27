@@ -11,13 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -64,14 +60,8 @@ body {
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .subtitle {
@@ -201,17 +191,14 @@ body {
     background: #d8d5ca;
     color: #171717;
     box-shadow: 0 8px 35px rgba(0, 0, 0, 0.65);
-
     transform-origin: bottom right;
     transform: perspective(800px) rotateX(-85deg) scale(0.7);
     opacity: 0;
     visibility: hidden;
-
     transition:
         transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
         opacity 0.7s ease,
         visibility 0.9s;
-
     pointer-events: none;
 }
 
@@ -259,12 +246,8 @@ body {
 }
 
 @keyframes blink {
-    0%, 45% {
-        opacity: 1;
-    }
-    46%, 100% {
-        opacity: 0;
-    }
+    0%, 45% { opacity: 1; }
+    46%, 100% { opacity: 0; }
 }
 
 #hidden-note-close {
@@ -279,9 +262,7 @@ body {
     padding: 3px 7px;
 }
 
-#hidden-note-close:hover {
-    color: #000;
-}
+#hidden-note-close:hover { color: #000; }
 
 .reading-controls {
     display: flex;
@@ -328,9 +309,7 @@ body {
     transition: color 0.2s;
 }
 
-.chapter-navigation a:hover {
-    color: #fff;
-}
+.chapter-navigation a:hover { color: #fff; }
 
 .chapter-navigation .disabled {
     color: #333;
@@ -350,6 +329,7 @@ footer {
     position: fixed;
     bottom: 25px;
     right: 25px;
+    z-index: 800;
     background: #111;
     border: 1px solid #333;
     color: #aaa;
@@ -364,27 +344,21 @@ footer {
 }
 
 @media (max-width: 600px) {
-    .prologue-page {
-        padding: 60px 22px 90px;
-    }
+    .prologue-page { padding: 60px 22px 90px; }
 
     .story {
         font-size: 17px;
         line-height: 1.85;
     }
 
-    .story-title {
-        font-size: 21px;
-    }
+    .story-title { font-size: 21px; }
 
     .chapter-navigation {
         font-size: 9px;
         letter-spacing: 1px;
     }
 
-    .reading-controls {
-        gap: 10px;
-    }
+    .reading-controls { gap: 10px; }
 
     #hidden-message-trigger {
         right: 65px;
@@ -395,9 +369,7 @@ footer {
         width: min(310px, calc(100vw - 30px));
     }
 
-    #hidden-note-text {
-        font-size: 23px;
-    }
+    #hidden-note-text { font-size: 23px; }
 }
 </style>
 </head>
@@ -791,21 +763,16 @@ footer {
 <!-- UKRYTA KARTECZKA -->
 
 <div id="hidden-message-trigger">
-
     <button id="hidden-message-button" aria-expanded="false">
         ...
     </button>
 
     <div id="hidden-note" aria-hidden="true">
-
         <button id="hidden-note-close" aria-label="Zamknij wiadomość">
             ×
         </button>
-
         <div id="hidden-note-text"></div>
-
     </div>
-
 </div>
 
 <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
@@ -816,14 +783,18 @@ footer {
 const progress = document.getElementById("reading-progress");
 const backToTop = document.getElementById("back-to-top");
 
-window.addEventListener("scroll", () => {
+function updateScroll() {
     const scrollTop = window.scrollY;
     const height = document.documentElement.scrollHeight - window.innerHeight;
     const percentage = height > 0 ? (scrollTop / height) * 100 : 0;
 
     progress.style.width = percentage + "%";
     backToTop.style.display = scrollTop > 400 ? "block" : "none";
-});
+}
+
+window.addEventListener("scroll", updateScroll);
+window.addEventListener("resize", updateScroll);
+updateScroll();
 
 let fontSize = 19;
 let lineHeight = 1.9;
